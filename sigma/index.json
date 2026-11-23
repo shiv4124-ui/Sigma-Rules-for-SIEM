@@ -34010,7 +34010,7 @@
     ],
     "author": "Sorina Ionescu, X__Junior (Nextron Systems)",
     "date": "2022-08-17",
-    "modified": "2026-03-29",
+    "modified": "2026-11-22",
     "description": "Detects an executable, which is not an internet browser or known application, initiating network connections to legit popular websites, which were seen to be used as dead drop resolvers in previous attacks.\nIn this context attackers leverage known websites such as \"facebook\", \"youtube\", etc. In order to pass through undetected.",
     "path": "rules/windows/network_connection/net_connection_win_domain_dead_drop_resolvers.yml",
     "upstream_path": "rules/windows/network_connection/net_connection_win_domain_dead_drop_resolvers.yml"
@@ -34781,7 +34781,7 @@
     ],
     "author": "Isaac Dunham",
     "date": "2024-11-07",
-    "modified": "",
+    "modified": "2026-11-22",
     "description": "Detects connections with Azure Front Door (known legitimate service that can be leveraged for C2)\nthat fall outside of known benign behavioral baseline (not using common apps or common azurefd.net endpoints)",
     "path": "rules/windows/network_connection/net_connection_win_susp_azurefd_connection.yml",
     "upstream_path": "rules-threat-hunting/windows/network_connection/net_connection_win_susp_azurefd_connection.yml"
@@ -42389,7 +42389,7 @@
     ],
     "author": "Bhabesh Raj",
     "date": "2021-03-03",
-    "modified": "2023-02-07",
+    "modified": "2026-11-22",
     "description": "Detects possible successful exploitation for vulnerability described in CVE-2021-26857 by looking for | abnormal subprocesses spawning by Exchange Server's Unified Messaging service",
     "path": "rules/windows/process_creation/proc_creation_win_exploit_cve_2021_26857_msexchange.yml",
     "upstream_path": "rules-emerging-threats/2021/Exploits/CVE-2021-26857/proc_creation_win_exploit_cve_2021_26857_msexchange.yml"
@@ -57858,7 +57858,7 @@
     ],
     "author": "Nasreddine Bencherchali (Nextron Systems)",
     "date": "2022-06-20",
-    "modified": "2025-05-22",
+    "modified": "2026-11-22",
     "description": "Detects processes that query known 3rd party registry keys that holds credentials via commandline",
     "path": "rules/windows/process_creation/proc_creation_win_registry_enumeration_for_credentials_cli.yml",
     "upstream_path": "rules/windows/process_creation/proc_creation_win_registry_enumeration_for_credentials_cli.yml"
@@ -59704,7 +59704,7 @@
     ],
     "author": "elhoim",
     "date": "2022-09-09",
-    "modified": "2023-02-03",
+    "modified": "2026-11-22",
     "description": "Detects renamed vmnat.exe or portable version that can be used for DLL side-loading",
     "path": "rules/windows/process_creation/proc_creation_win_renamed_vmnat.yml",
     "upstream_path": "rules/windows/process_creation/proc_creation_win_renamed_vmnat.yml"
