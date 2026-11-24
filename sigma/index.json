@@ -28359,7 +28359,7 @@
     ],
     "author": "Nasreddine Bencherchali (Nextron Systems)",
     "date": "2022-08-12",
-    "modified": "2025-10-07",
+    "modified": "2026-11-23",
     "description": "Detects Windows executables that write files with suspicious extensions",
     "path": "rules/windows/file_event/file_event_win_shell_write_susp_files_extensions.yml",
     "upstream_path": "rules/windows/file/file_event/file_event_win_shell_write_susp_files_extensions.yml"
@@ -69135,7 +69135,7 @@
     ],
     "author": "Swachchhanda Shrawan Poudel (Nextron Systems)",
     "date": "2025-10-10",
-    "modified": "",
+    "modified": "2026-11-22",
     "description": "Detects installation of Kali Linux distribution through Windows Subsystem for Linux (WSL).\nAttackers may use Kali Linux WSL to leverage its penetration testing tools and capabilities for malicious purposes.",
     "path": "rules/windows/process_creation/proc_creation_win_wsl_kali_linux_installation.yml",
     "upstream_path": "rules/windows/process_creation/proc_creation_win_wsl_kali_linux_installation.yml"
