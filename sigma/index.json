@@ -11910,7 +11910,7 @@
     ],
     "author": "Swachchhanda Shrawan Poudel (Nextron Systems), Nasreddine Bencherchali",
     "date": "2025-12-05",
-    "modified": "",
+    "modified": "2026-11-25",
     "description": "Detects suspicious child processes spawned from Node.js server processes on Linux systems, potentially indicating remote code execution exploitation such as CVE-2025-55182 (React2Shell).\nThis rule particularly looks for exploitation of vulnerability on Node.js Servers where attackers abuse Node.js child_process module to execute arbitrary system commands.\nWhen execSync() or exec() is used, the command line often includes a shell invocation followed by suspicious commands or scripts (e.g., /bin/sh -c <malicious-command>).\nFor other methods, the Image field will show the spawned process directly.",
     "path": "rules/linux/process_creation/proc_creation_lnx_exploit_cve_2025_55182_susp_nodejs_server_child_process.yml",
     "upstream_path": "rules-emerging-threats/2025/Exploits/CVE-2025-55182/proc_creation_lnx_exploit_cve_2025_55182_susp_nodejs_server_child_process.yml"
@@ -58214,7 +58214,7 @@
     ],
     "author": "Nasreddine Bencherchali (Nextron Systems)",
     "date": "2022-10-31",
-    "modified": "",
+    "modified": "2026-11-23",
     "description": "Detects REGSVR32.exe to execute DLL hosted on remote shares",
     "path": "rules/windows/process_creation/proc_creation_win_regsvr32_remote_share.yml",
     "upstream_path": "rules/windows/process_creation/proc_creation_win_regsvr32_remote_share.yml"

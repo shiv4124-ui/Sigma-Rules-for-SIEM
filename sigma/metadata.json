@@ -1,8 +1,8 @@
 {
   "upstream_repo": "SigmaHQ/sigma",
   "upstream_branch": "master",
-  "upstream_commit": "7228cccddc63a771924ab585e072f4fbb63690fb",
-  "fetched_at": "2026-11-24T12:43:08+00:00",
+  "upstream_commit": "876eb7b8cfbcce4d690dff8c3439ecdc7dc8175f",
+  "fetched_at": "2026-11-26T11:10:58+00:00",
   "layout": "platform",
   "rule_files": 3807,
   "indexed_rules": 3807,
