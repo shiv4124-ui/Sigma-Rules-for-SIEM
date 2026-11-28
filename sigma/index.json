@@ -22014,7 +22014,7 @@
     "platform": "windows",
     "ruleset": "core",
     "status": "test",
-    "level": "high",
+    "level": "medium",
     "type": "detection",
     "product": "windows",
     "category": "",
@@ -22024,7 +22024,7 @@
     ],
     "author": "Nasreddine Bencherchali (Nextron Systems)",
     "date": "2023-01-11",
-    "modified": "",
+    "modified": "2026-11-28",
     "description": "Detects an appx package that was added to the pipeline of the \"to be processed\" packages that is located in a known folder often used as a staging directory.",
     "path": "rules/windows/appxdeployment-server/win_appxdeployment_server_appx_package_in_staging_directory.yml",
     "upstream_path": "rules/windows/builtin/appxdeployment_server/win_appxdeployment_server_appx_package_in_staging_directory.yml"
@@ -25952,7 +25952,7 @@
     ],
     "author": "Florian Roth (Nextron Systems), MSTI (query, idea)",
     "date": "2022-10-01",
-    "modified": "",
+    "modified": "2026-11-26",
     "description": "Detects suspicious file type dropped by an Exchange component in IIS into a suspicious folder",
     "path": "rules/windows/file_event/file_event_win_exchange_webshell_drop.yml",
     "upstream_path": "rules/windows/file/file_event/file_event_win_exchange_webshell_drop.yml"
@@ -25976,7 +25976,7 @@
     ],
     "author": "Florian Roth (Nextron Systems)",
     "date": "2022-10-04",
-    "modified": "",
+    "modified": "2026-11-26",
     "description": "Detects suspicious file type dropped by an Exchange component in IIS",
     "path": "rules/windows/file_event/file_event_win_exchange_webshell_drop_suspicious.yml",
     "upstream_path": "rules/windows/file/file_event/file_event_win_exchange_webshell_drop_suspicious.yml"
@@ -29199,7 +29199,7 @@
     ],
     "author": "Nasreddine Bencherchali (Nextron Systems)",
     "date": "2023-05-11",
-    "modified": "",
+    "modified": "2026-11-28",
     "description": "Detects the creation of binaries in the WinSxS folder by non-system processes",
     "path": "rules/windows/file_event/file_event_win_susp_winsxs_binary_creation.yml",
     "upstream_path": "rules/windows/file/file_event/file_event_win_susp_winsxs_binary_creation.yml"
@@ -56167,8 +56167,8 @@
     ],
     "author": "frack113",
     "date": "2021-12-10",
-    "modified": "2023-12-11",
-    "description": "Detects usage of namp/zenmap. Adversaries may attempt to get a listing of services running on remote hosts, including those that may be vulnerable to remote software exploitation",
+    "modified": "2026-11-28",
+    "description": "Detects usage of nmap/zenmap. Adversaries may attempt to get a listing of services running on remote hosts, including those that may be vulnerable to remote software exploitation",
     "path": "rules/windows/process_creation/proc_creation_win_pua_nmap_zenmap.yml",
     "upstream_path": "rules/windows/process_creation/proc_creation_win_pua_nmap_zenmap.yml"
   },
@@ -69723,7 +69723,7 @@
     ],
     "author": "Roberto Rodriguez @Cyb3rWard0g",
     "date": "2019-08-11",
-    "modified": "2026-10-19",
+    "modified": "2026-11-28",
     "description": "Detects alternate PowerShell hosts potentially bypassing detections looking for powershell.exe",
     "path": "rules/windows/ps_module/posh_pm_alternate_powershell_hosts.yml",
     "upstream_path": "rules/windows/powershell/powershell_module/posh_pm_alternate_powershell_hosts.yml"
@@ -71454,7 +71454,7 @@
     ],
     "author": "Nasreddine Bencherchali (Nextron Systems)",
     "date": "2022-06-28",
-    "modified": "2026-10-12",
+    "modified": "2026-11-28",
     "description": "Detects usage of powershell cmdlets to disable or remove ETW trace sessions",
     "path": "rules/windows/ps_script/posh_ps_etw_trace_evasion.yml",
     "upstream_path": "rules/windows/powershell/powershell_script/posh_ps_etw_trace_evasion.yml"

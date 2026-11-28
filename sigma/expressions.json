@@ -12109,10 +12109,10 @@
     "id": "5cdeaf3d-1489-477c-95ab-c318559fc051",
     "title": "AppX Located in Known Staging Directory Added to Deployment Pipeline",
     "platform": "windows",
-    "level": "high",
+    "level": "medium",
     "status": "test",
     "path": "rules/windows/appxdeployment-server/win_appxdeployment_server_appx_package_in_staging_directory.yml",
-    "expression": "equalsAny(event_id, 854) and (containAny(path, ':/Perflogs/', ':/Users/Public/', ':/Windows/Temp/', '/AppdData/Local/Temp/', '/Desktop/', '/Downloads/') or containAny(path, ':\\\\PerfLogs\\\\', ':\\\\Users\\\\Public\\\\', ':\\\\Windows\\\\Temp\\\\', '\\\\AppdData\\\\Local\\\\Temp\\\\', '\\\\Desktop\\\\', '\\\\Downloads\\\\'))",
+    "expression": "equalsAny(event_id, 854) and (containAny(path, ':/Perflogs/', ':/Users/Public/', ':/Windows/Temp/', '/AppData/Local/Temp/', '/Desktop/', '/Downloads/') or containAny(path, ':\\\\PerfLogs\\\\', ':\\\\Users\\\\Public\\\\', ':\\\\Windows\\\\Temp\\\\', '\\\\AppData\\\\Local\\\\Temp\\\\', '\\\\Desktop\\\\', '\\\\Downloads\\\\')) and not containAny(path, '/AppData/Local/Temp/WinGet/Microsoft.Winget.Source', '\\\\AppData\\\\Local\\\\Temp\\\\WinGet\\\\Microsoft.Winget.Source')",
     "keywords": [],
     "keywords_regex": "",
     "conversion": "ok"
@@ -15892,7 +15892,7 @@
     "level": "medium",
     "status": "test",
     "path": "rules/windows/file_event/file_event_win_susp_winsxs_binary_creation.yml",
-    "expression": "(startsWithAny(file_path, 'C:\\\\Windows\\\\WinSxS\\\\') and endsWithAny(file_path, '.exe')) and not startsWithAny(process_path, 'C:\\\\Windows\\\\Systems32\\\\', 'C:\\\\Windows\\\\SysWOW64\\\\', 'C:\\\\Windows\\\\WinSxS\\\\')",
+    "expression": "(startsWithAny(file_path, 'C:\\\\Windows\\\\WinSxS\\\\') and endsWithAny(file_path, '.exe')) and not startsWithAny(process_path, 'C:\\\\Windows\\\\System32\\\\', 'C:\\\\Windows\\\\SysWOW64\\\\', 'C:\\\\Windows\\\\WinSxS\\\\')",
     "keywords": [],
     "keywords_regex": "",
     "conversion": "ok"
@@ -29859,7 +29859,7 @@
     "level": "medium",
     "status": "test",
     "path": "rules/windows/process_creation/proc_creation_win_pua_nmap_zenmap.yml",
-    "expression": "(endsWithAny(process_path, '\\\\nmap.exe', '\\\\zennmap.exe') or equalsAny(original_file_name, 'nmap.exe', 'zennmap.exe'))",
+    "expression": "(endsWithAny(process_path, '\\\\nmap.exe', '\\\\zenmap.exe') or equalsAny(original_file_name, 'nmap.exe', 'zenmap.exe'))",
     "keywords": [],
     "keywords_regex": "",
     "conversion": "ok"
@@ -36987,7 +36987,7 @@
     "level": "medium",
     "status": "test",
     "path": "rules/windows/ps_module/posh_pm_alternate_powershell_hosts.yml",
-    "expression": "containAny(context_info, '*') and not (containAny(context_info, '= powershell', '= C:\\\\Windows\\\\System32\\\\WindowsPowerShell\\\\v1.0\\\\powershell', '= C:\\\\Windows\\\\SysWOW64\\\\WindowsPowerShell\\\\v1.0\\\\powershell', '= C:/Windows/System32/WindowsPowerShell/v1.0/powershell', '= C:/Windows/SysWOW64/WindowsPowerShell/v1.0/powershell', '= \\\\\\\\\\\\?\\\\?\\\\C:Windows\\\\System32\\\\WindowsPowerShell\\\\v1.0\\\\powershell', '= \\\\\\\\\\\\?\\\\?\\\\C:Windows\\\\SysWOW64\\\\WindowsPowerShell\\\\v1.0\\\\powershell') or containAny(context_info, '= C:\\\\WINDOWS\\\\System32\\\\sdiagnhost.exe -Embedding') or containAny(context_info, 'ConfigSyncRun.exe') or containAny(context_info, 'C:\\\\Windows\\\\system32\\\\dsac.exe') or containAny(context_info, 'C:\\\\Windows\\\\system32\\\\wsmprovhost.exe -Embedding') or containAny(payload, 'Update-Help', 'Failed to update Help for the module') or containAny(context_info, 'Host Name = WaPSHost'))",
+    "expression": "containAny(context_info, '*') and not (containAny(context_info, '= powershell', '= C:\\\\Windows\\\\System32\\\\WindowsPowerShell\\\\v1.0\\\\powershell', '= C:\\\\Windows\\\\SysWOW64\\\\WindowsPowerShell\\\\v1.0\\\\powershell', '= C:/Windows/System32/WindowsPowerShell/v1.0/powershell', '= C:/Windows/SysWOW64/WindowsPowerShell/v1.0/powershell', '= \\\\\\\\\\\\?\\\\?\\\\C:\\\\Windows\\\\System32\\\\WindowsPowerShell\\\\v1.0\\\\powershell', '= \\\\\\\\\\\\?\\\\?\\\\C:\\\\Windows\\\\SysWOW64\\\\WindowsPowerShell\\\\v1.0\\\\powershell') or containAny(context_info, '= C:\\\\WINDOWS\\\\System32\\\\sdiagnhost.exe -Embedding') or containAny(context_info, 'ConfigSyncRun.exe') or containAny(context_info, 'C:\\\\Windows\\\\system32\\\\dsac.exe') or containAny(context_info, 'C:\\\\Windows\\\\system32\\\\wsmprovhost.exe -Embedding') or containAny(payload, 'Update-Help', 'Failed to update Help for the module') or containAny(context_info, 'Host Name = WaPSHost'))",
     "keywords": [],
     "keywords_regex": "",
     "conversion": "ok"
@@ -37887,7 +37887,7 @@
     "level": "high",
     "status": "test",
     "path": "rules/windows/ps_script/posh_ps_etw_trace_evasion.yml",
-    "expression": "(containAny(script_block_text, 'Remove-EtwTraceProvider ') or containAll(script_block_text, 'Set-EtwTraceProvider ', '0x11') or (containAll(script_block_text, 'Set-EtwTraceProvider ', ' 17') or containAll(script_block_text, 'Set-EtwTraceProvider ', '“\\'17\\'”') or containAll(script_block_text, 'Set-EtwTraceProvider ', '”17”')))",
+    "expression": "(containAny(script_block_text, 'Remove-EtwTraceProvider ') or containAll(script_block_text, 'Set-EtwTraceProvider ', '0x11') or (containAll(script_block_text, 'Set-EtwTraceProvider ', ' 17') or containAll(script_block_text, 'Set-EtwTraceProvider ', '\\'17\\'') or containAll(script_block_text, 'Set-EtwTraceProvider ', '\"17\"')))",
     "keywords": [],
     "keywords_regex": "",
     "conversion": "ok"
