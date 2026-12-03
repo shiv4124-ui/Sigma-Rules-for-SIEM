@@ -7950,7 +7950,7 @@
     "level": "informational",
     "status": "test",
     "path": "rules/macos/process_creation/proc_creation_macos_file_and_directory_discovery.yml",
-    "expression": "((equalsAny(process_path, '/usr/bin/file') and regexAny(command_line, '(.){200,}')) or (equalsAny(process_path, '/bin/ls') and containAny(command_line, '-R')) or equalsAny(process_path, '/usr/bin/find') or equalsAny(process_path, '/usr/bin/mdfind') or equalsAny(process_path, '/tree'))",
+    "expression": "((equalsAny(process_path, '/usr/bin/file') and regexAny(command_line, '(.){200,}')) or (equalsAny(process_path, '/bin/ls') and containAny(command_line, '-R')) or equalsAny(process_path, '/usr/bin/find') or equalsAny(process_path, '/usr/bin/mdfind') or endsWithAny(process_path, '/tree'))",
     "keywords": [],
     "keywords_regex": "",
     "conversion": "ok"

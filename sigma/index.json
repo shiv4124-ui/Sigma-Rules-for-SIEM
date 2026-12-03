@@ -14669,7 +14669,7 @@
     ],
     "author": "Daniil Yugoslavskiy, oscd.community",
     "date": "2020-10-19",
-    "modified": "2022-11-25",
+    "modified": "2026-12-01",
     "description": "Detects usage of system utilities to discover files and directories",
     "path": "rules/macos/process_creation/proc_creation_macos_file_and_directory_discovery.yml",
     "upstream_path": "rules/macos/process_creation/proc_creation_macos_file_and_directory_discovery.yml"
@@ -37337,7 +37337,7 @@
     ],
     "author": "Nasreddine Bencherchali (Nextron Systems), MSTIC (idea)",
     "date": "2023-04-20",
-    "modified": "2025-10-19",
+    "modified": "2026-12-01",
     "description": "Detects suspicious execution from AsperaFaspex as seen used by Mint Sandstorm",
     "path": "rules/windows/process_creation/proc_creation_win_apt_mint_sandstorm_aspera_faspex_susp_child_process.yml",
     "upstream_path": "rules-emerging-threats/2023/TA/Mint-Sandstorm/proc_creation_win_apt_mint_sandstorm_aspera_faspex_susp_child_process.yml"
@@ -37381,7 +37381,7 @@
     ],
     "author": "Nasreddine Bencherchali (Nextron Systems), MSTIC (idea)",
     "date": "2023-04-20",
-    "modified": "2025-10-19",
+    "modified": "2026-12-01",
     "description": "Detects suspicious execution from ManageEngine as seen used by Mint Sandstorm",
     "path": "rules/windows/process_creation/proc_creation_win_apt_mint_sandstorm_manage_engine_susp_child_process.yml",
     "upstream_path": "rules-emerging-threats/2023/TA/Mint-Sandstorm/proc_creation_win_apt_mint_sandstorm_manage_engine_susp_child_process.yml"
@@ -37738,7 +37738,7 @@
     ],
     "author": "Florian Roth (Nextron Systems)",
     "date": "2020-05-26",
-    "modified": "2025-10-19",
+    "modified": "2026-12-01",
     "description": "Detects commands used by Turla group as reported by ESET in May 2020",
     "path": "rules/windows/process_creation/proc_creation_win_apt_turla_comrat_may20.yml",
     "upstream_path": "rules-emerging-threats/2014/TA/Turla/proc_creation_win_apt_turla_comrat_may20.yml"
@@ -42805,7 +42805,7 @@
     ],
     "author": "MSFT (idea), Swachchhanda Shrawan Poudel (Nextron Systems)",
     "date": "2025-10-07",
-    "modified": "",
+    "modified": "2026-12-01",
     "description": "Detects suspicious command execution by child processes of the GoAnywhere Managed File Transfer (MFT) application, which may indicate exploitation such as CVE-2025-10035.\nThis behavior is indicative of post-exploitation activity related to CVE-2025-10035, as observed in campaigns by the threat actor Storm-1175.",
     "path": "rules/windows/process_creation/proc_creation_win_exploit_cve_2025_10035.yml",
     "upstream_path": "rules-emerging-threats/2025/Exploits/CVE-2025-10035/proc_creation_win_exploit_cve_2025_10035.yml"
@@ -48975,7 +48975,7 @@
     ],
     "author": "Nasreddine Bencherchali (Nextron Systems), NCSC (Idea)",
     "date": "2023-05-15",
-    "modified": "2025-10-19",
+    "modified": "2026-12-01",
     "description": "Detects specific process behavior observed with Devil Bait samples",
     "path": "rules/windows/process_creation/proc_creation_win_malware_devil_bait_output_redirect.yml",
     "upstream_path": "rules-emerging-threats/2021/Malware/Devil-Bait/proc_creation_win_malware_devil_bait_output_redirect.yml"
@@ -49025,7 +49025,7 @@
     ],
     "author": "Florian Roth (Nextron Systems), Nasreddine Bencherchali (Nextron Systems)",
     "date": "2019-10-30",
-    "modified": "2025-11-03",
+    "modified": "2026-12-01",
     "description": "Detects potential Dtrack RAT activity via specific process patterns",
     "path": "rules/windows/process_creation/proc_creation_win_malware_dtrack.yml",
     "upstream_path": "rules-emerging-threats/2019/Malware/Dtrack-RAT/proc_creation_win_malware_dtrack.yml"
@@ -50193,7 +50193,7 @@
     ],
     "author": "Florian Roth (Nextron Systems)",
     "date": "2020-08-26",
-    "modified": "2025-10-19",
+    "modified": "2026-12-01",
     "description": "Detects specific process characteristics of Snatch ransomware word document droppers",
     "path": "rules/windows/process_creation/proc_creation_win_malware_snatch_ransomware.yml",
     "upstream_path": "rules-emerging-threats/2019/Malware/Snatch/proc_creation_win_malware_snatch_ransomware.yml"
@@ -62842,7 +62842,7 @@
     ],
     "author": "Nasreddine Bencherchali (Nextron Systems)",
     "date": "2022-08-02",
-    "modified": "2025-10-19",
+    "modified": "2026-12-01",
     "description": "Detects the use of various CLI utilities exfiltrating data via web requests",
     "path": "rules/windows/process_creation/proc_creation_win_susp_data_exfiltration_via_cli.yml",
     "upstream_path": "rules/windows/process_creation/proc_creation_win_susp_data_exfiltration_via_cli.yml"
@@ -63812,7 +63812,7 @@
     ],
     "author": "frack113, Christopher Peacock '@securepeacock', SCYTHE '@scythe_io'",
     "date": "2021-12-07",
-    "modified": "2025-10-19",
+    "modified": "2026-12-01",
     "description": "Adversaries may look for details about the network configuration and settings of systems they access or through information discovery of remote systems",
     "path": "rules/windows/process_creation/proc_creation_win_susp_network_command.yml",
     "upstream_path": "rules/windows/process_creation/proc_creation_win_susp_network_command.yml"
@@ -64743,7 +64743,7 @@
     ],
     "author": "Florian Roth (Nextron Systems), David ANDRE (additional keywords)",
     "date": "2021-12-20",
-    "modified": "2025-10-19",
+    "modified": "2026-12-01",
     "description": "Detects a suspicious process creation as SYSTEM user (suspicious program or command line parameter)",
     "path": "rules/windows/process_creation/proc_creation_win_susp_system_user_anomaly.yml",
     "upstream_path": "rules/windows/process_creation/proc_creation_win_susp_system_user_anomaly.yml"
