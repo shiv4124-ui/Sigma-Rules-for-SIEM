@@ -4922,9 +4922,9 @@
   },
   {
     "id": "f7158a64-6204-4d6d-868a-6e6378b467e0",
-    "title": "Suspicious C2 Activities",
+    "title": "Network Or Data Transfer Tool Execution Via Auditd Watch",
     "platform": "linux",
-    "level": "medium",
+    "level": "informational",
     "status": "test",
     "path": "rules/linux/auditd/lnx_auditd_susp_c2_commands.yml",
     "expression": "equalsAny(key, 'susp_activity')",

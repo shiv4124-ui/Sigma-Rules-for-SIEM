@@ -19,10 +19,10 @@
   },
   "by_level": {
     "high": 1735,
-    "medium": 1524,
+    "medium": 1523,
     "low": 343,
     "critical": 177,
-    "informational": 28
+    "informational": 29
   },
   "by_status": {
     "test": 3342,
