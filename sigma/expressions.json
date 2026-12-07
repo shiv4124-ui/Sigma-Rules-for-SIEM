@@ -5950,7 +5950,7 @@
     "level": "medium",
     "status": "test",
     "path": "rules/linux/process_creation/proc_creation_lnx_base64_execution.yml",
-    "expression": "(containAny(command_line, 'base64 ') and (containAny(command_line, '| bash ', '| sh ', '|bash ', '|sh ') or endsWithAny(command_line, ' |sh', '| bash', '| sh', '|bash')))",
+    "expression": "(containAny(command_line, 'base64 ') and (containAny(command_line, '| \"/bin/bash', '| \"/bin/sh', '| /bin/bash', '| /bin/sh', '| bash ', '| sh ', '|\"/bin/bash', '|\"/bin/sh', '|/bin/bash', '|/bin/sh', '|bash ', '|sh ') or endsWithAny(command_line, ' |sh', '| bash', '| bash\"', '| sh', '| sh\"', '|bash', '|bash\"', '|sh\"')))",
     "keywords": [],
     "keywords_regex": "",
     "conversion": "ok"
@@ -6610,7 +6610,7 @@
     "level": "low",
     "status": "test",
     "path": "rules/linux/process_creation/proc_creation_lnx_local_account.yml",
-    "expression": "(endsWithAny(process_path, '/lastlog', '/last', '/lastb') or containAny(command_line, 'x:0:') or (endsWithAny(process_path, '/cat', '/ed', '/emacs', '/head', '/less', '/makemap', '/more', '/nano', '/sqlite3', '/tail', '/vi', '/vim') and containAny(command_line, '/etc/passwd', '/etc/shadow', '/etc/sudoers', 'master.passwd', 'pwd.db')) or endsWithAny(process_path, '/id') or (endsWithAny(process_path, '/lsof') and containAny(command_line, '-u')) or (endsWithAny(process_path, '/getent') and containAny(command_line, ' passwd', ' shadow')) or endsWithAny(process_path, '/finger', '/users', '/w', '/who') or (endsWithAny(process_path, '/ypcat') and containAny(command_line, 'passwd'))) and not (containAny(parent_command_line, '/usr/bin/landscape-sysinfo') and endsWithAny(process_path, '/who'))",
+    "expression": "(endsWithAny(process_path, '/lastlog', '/last', '/lastb') or containAny(command_line, 'x:0:') or (endsWithAny(process_path, '/cat', '/ed', '/emacs', '/head', '/less', '/makemap', '/more', '/nano', '/sqlite3', '/tail', '/vi', '/vim', '/vim.basic', '/vim.tiny') and containAny(command_line, '/etc/passwd', '/etc/shadow', '/etc/sudoers', 'master.passwd', 'pwd.db')) or endsWithAny(process_path, '/id') or (endsWithAny(process_path, '/lsof') and containAny(command_line, '-u')) or (endsWithAny(process_path, '/getent') and containAny(command_line, ' passwd', ' shadow')) or endsWithAny(process_path, '/finger', '/users', '/w', '/w.procps', '/who') or (endsWithAny(process_path, '/ypcat') and containAny(command_line, 'passwd'))) and not (containAny(parent_command_line, '/usr/bin/landscape-sysinfo') and endsWithAny(process_path, '/who'))",
     "keywords": [],
     "keywords_regex": "",
     "conversion": "ok"
@@ -7282,7 +7282,7 @@
     "level": "medium",
     "status": "test",
     "path": "rules/linux/process_creation/proc_creation_lnx_susp_pipe_shell.yml",
-    "expression": "(startsWithAny(command_line, 'sh -c ', 'bash -c ') and (containAny(command_line, '| bash ', '| sh ', '|bash ', '|sh ') or endsWithAny(command_line, '| bash', '| sh', '|bash', ' |sh')))",
+    "expression": "(startsWithAny(command_line, '/bin/bash -c ', '/bin/sh -c ', 'bash -c ', 'sh -c ') and (containAny(command_line, '| \"/bin/bash', '| \"/bin/sh', '| /bin/bash', '| /bin/sh', '| bash ', '| sh ', '|\"/bin/bash', '|\"/bin/sh', '|/bin/bash', '|/bin/sh', '|bash ', '|sh ') or endsWithAny(command_line, ' |sh', '| bash', '| bash\"', '| sh', '| sh\"', '|bash', '|bash\"', '|sh\"')))",
     "keywords": [],
     "keywords_regex": "",
     "conversion": "ok"
@@ -7354,7 +7354,7 @@
     "level": "medium",
     "status": "test",
     "path": "rules/linux/process_creation/proc_creation_lnx_susp_sensitive_file_access.yml",
-    "expression": "((endsWithAny(process_path, '/cat', '/echo', '/grep', '/head', '/more', '/tail') and containAny(command_line, '>')) or endsWithAny(process_path, '/emacs', '/nano', '/sed', '/vi', '/vim')) and containAny(command_line, '/bin/login', '/bin/passwd', '/boot/', '/etc/*.conf', '/etc/cron.', '/etc/crontab', '/etc/hosts', '/etc/init.d', '/etc/sudoers', '/opt/bin/', '/sbin', '/usr/bin/', '/usr/local/bin/') and not (endsWithAny(process_path, '/bin/sed') and startsWithAny(command_line, 'sed -i /^*', 'sed -ne s/^') and endsWithAny(command_line, '/etc/mdadm/mdadm.conf'))",
+    "expression": "((endsWithAny(process_path, '/cat', '/echo', '/grep', '/head', '/more', '/tail') and containAny(command_line, '>')) or endsWithAny(process_path, '/emacs', '/nano', '/sed', '/vi', '/vim', '/vim.basic', '/vim.tiny')) and containAny(command_line, '/bin/login', '/bin/passwd', '/boot/', '/etc/*.conf', '/etc/cron.', '/etc/crontab', '/etc/hosts', '/etc/init.d', '/etc/sudoers', '/opt/bin/', '/sbin', '/usr/bin/', '/usr/local/bin/') and not (endsWithAny(process_path, '/bin/sed') and startsWithAny(command_line, 'sed -i /^*', 'sed -ne s/^') and endsWithAny(command_line, '/etc/mdadm/mdadm.conf'))",
     "keywords": [],
     "keywords_regex": "",
     "conversion": "ok"
@@ -15184,7 +15184,7 @@
     "level": "medium",
     "status": "test",
     "path": "rules/windows/file_event/file_event_win_powershell_drop_binary_or_script.yml",
-    "expression": "(endsWithAny(process_path, '\\\\powershell.exe', '\\\\powershell_ise.exe', '\\\\pwsh.exe') and endsWithAny(file_path, '.bat', '.chm', '.cmd', '.com', '.dll', '.exe', '.hta', '.jar', '.js', '.ocx', '.scr', '.sys', '.vbe', '.vbs', '.wsf')) and not ((startsWithAny(file_path, 'C:\\\\Users\\\\') and containAny(file_path, '\\\\AppData\\\\Local\\\\Temp\\\\') and endsWithAny(file_path, '.dll', '.exe')) or (startsWithAny(file_path, 'C:\\\\Windows\\\\Temp\\\\', 'C:\\\\Windows\\\\SystemTemp\\\\') and endsWithAny(file_path, '.dll', '.exe')) or (startsWithAny(file_path, 'C:\\\\Users\\\\') and containAny(file_path, '\\\\WindowsPowerShell\\\\Modules\\\\') and endsWithAny(file_path, '.dll')) or (startsWithAny(file_path, 'C:\\\\Program Files\\\\PackageManagement\\\\ProviderAssemblies\\\\nuget\\\\') and endsWithAny(file_path, '\\\\Microsoft.PackageManagement.NuGetProvider.dll')))",
+    "expression": "(endsWithAny(process_path, '\\\\powershell.exe', '\\\\powershell_ise.exe', '\\\\pwsh.exe') and endsWithAny(file_path, '.bat', '.chm', '.cmd', '.com', '.dll', '.exe', '.hta', '.jar', '.js', '.jse', '.ocx', '.scr', '.sys', '.vbe', '.vbs', '.wsf')) and not ((startsWithAny(file_path, 'C:\\\\Users\\\\') and containAny(file_path, '\\\\AppData\\\\Local\\\\Temp\\\\') and endsWithAny(file_path, '.dll', '.exe')) or (startsWithAny(file_path, 'C:\\\\Windows\\\\Temp\\\\', 'C:\\\\Windows\\\\SystemTemp\\\\') and endsWithAny(file_path, '.dll', '.exe')) or (startsWithAny(file_path, 'C:\\\\Users\\\\') and containAny(file_path, '\\\\WindowsPowerShell\\\\Modules\\\\') and endsWithAny(file_path, '.dll')) or (startsWithAny(file_path, 'C:\\\\Program Files\\\\PackageManagement\\\\ProviderAssemblies\\\\nuget\\\\') and endsWithAny(file_path, '\\\\Microsoft.PackageManagement.NuGetProvider.dll')))",
     "keywords": [],
     "keywords_regex": "",
     "conversion": "ok"
@@ -21685,7 +21685,7 @@
     "level": "high",
     "status": "test",
     "path": "rules/windows/process_creation/proc_creation_win_control_panel_item.yml",
-    "expression": "((endsWithAny(process_path, '\\\\reg.exe') or equalsAny(original_file_name, 'reg.exe')) and containAll(command_line, 'add', 'CurrentVersion\\\\Control Panel\\\\CPLs')) or (endsWithAny(command_line, '.cpl') and not (containAny(command_line, '\\\\System32\\\\', '%System%', '|C:\\\\Windows\\\\system32|') or containAll(command_line, 'regsvr32 ', ' /s ', 'igfxCPL.cpl')))",
+    "expression": "((endsWithAny(process_path, '\\\\reg.exe') or equalsAny(original_file_name, 'reg.exe')) and containAll(command_line, 'add', 'CurrentVersion\\\\Control Panel\\\\CPLs')) or (endsWithAny(command_line, '.cpl', '.cpl ', '.cpl\"', '.cpl\" ') and not (containAny(command_line, '\\\\System32\\\\', '%System%', '|C:\\\\Windows\\\\system32|') or containAll(command_line, 'regsvr32 ', ' /s ', 'igfxCPL.cpl')))",
     "keywords": [],
     "keywords_regex": "",
     "conversion": "ok"
@@ -21877,7 +21877,7 @@
     "level": "high",
     "status": "test",
     "path": "rules/windows/process_creation/proc_creation_win_curl_download_susp_file_sharing_domains.yml",
-    "expression": "((endsWithAny(process_path, '\\\\curl.exe') or equalsAny(original_file_name, 'curl.exe')) and containAny(command_line, '.githubusercontent.com', '0x0.st', 'anonfiles.com', 'bashupload.com', 'cdn.discordapp.com', 'chunk.io', 'ddns.net', 'dl.dropboxusercontent.com', 'ghostbin.co', 'github.com', 'glitch.me', 'gofile.io', 'hastebin.com', 'mediafire.com', 'mega.nz', 'onrender.com', 'pages.dev', 'paste.ee', 'pastebin.com', 'pastebin.pl', 'pastetext.net', 'pixeldrain.com', 'privatlab.com', 'privatlab.net', 'send.exploit.in', 'sendspace.com', 'storage.googleapis.com', 'storjshare.io', 'supabase.co', 'temp.sh', 'transfer.sh', 'trycloudflare.com', 'ufile.io', 'w3spaces.com', 'workers.dev', 'x0.at') and containAny(command_line, 'http') and containAny(command_line, ' -O', '--remote-name', '--output') and endsWithAny(command_line, '.ps1', '.ps1\\'', '.ps1\"', '.dat', '.dat\\'', '.dat\"', '.msi', '.msi\\'', '.msi\"', '.bat', '.bat\\'', '.bat\"', '.exe', '.exe\\'', '.exe\"', '.vbs', '.vbs\\'', '.vbs\"', '.vbe', '.vbe\\'', '.vbe\"', '.hta', '.hta\\'', '.hta\"', '.dll', '.dll\\'', '.dll\"', '.psm1', '.psm1\\'', '.psm1\"'))",
+    "expression": "((endsWithAny(process_path, '\\\\curl.exe') or equalsAny(original_file_name, 'curl.exe')) and containAny(command_line, '.githubusercontent.com', '0x0.st', 'anonfiles.com', 'bashupload.com', 'cdn.discordapp.com', 'chunk.io', 'ddns.net', 'dl.dropboxusercontent.com', 'ghostbin.co', 'github.com', 'glitch.me', 'gofile.io', 'hastebin.com', 'mediafire.com', 'mega.nz', 'onrender.com', 'pages.dev', 'paste.ee', 'pastebin.com', 'pastebin.pl', 'pastetext.net', 'pixeldrain.com', 'privatlab.com', 'privatlab.net', 'send.exploit.in', 'sendspace.com', 'storage.googleapis.com', 'storjshare.io', 'supabase.co', 'temp.sh', 'transfer.sh', 'trycloudflare.com', 'ufile.io', 'w3spaces.com', 'workers.dev', 'x0.at') and containAny(command_line, 'http') and containAny(command_line, ' -O', '--remote-name', '--output') and endsWithAny(command_line, '.ps1', '.ps1 ', '.ps1\\'', '.ps1\\' ', '.ps1\"', '.ps1\" ', '.dat', '.dat ', '.dat\\'', '.dat\\' ', '.dat\"', '.dat\" ', '.msi', '.msi ', '.msi\\'', '.msi\\' ', '.msi\"', '.msi\" ', '.bat', '.bat ', '.bat\\'', '.bat\\' ', '.bat\"', '.bat\" ', '.exe', '.exe ', '.exe\\'', '.exe\\' ', '.exe\"', '.exe\" ', '.vbs', '.vbs ', '.vbs\\'', '.vbs\\' ', '.vbs\"', '.vbs\" ', '.vbe', '.vbe ', '.vbe\\'', '.vbe\\' ', '.vbe\"', '.vbe\" ', '.hta', '.hta ', '.hta\\'', '.hta\\' ', '.hta\"', '.hta\" ', '.dll', '.dll ', '.dll\\'', '.dll\\' ', '.dll\"', '.dll\" ', '.psm1', '.psm1 ', '.psm1\\'', '.psm1\\' ', '.psm1\"', '.psm1\" '))",
     "keywords": [],
     "keywords_regex": "",
     "conversion": "ok"
@@ -23713,7 +23713,7 @@
     "level": "high",
     "status": "test",
     "path": "rules/windows/process_creation/proc_creation_win_hktl_cobaltstrike_load_by_rundll32.yml",
-    "expression": "((endsWithAny(process_path, '\\\\rundll32.exe') or equalsAny(original_file_name, 'RUNDLL32.EXE') or containAny(command_line, 'rundll32.exe', 'rundll32 ')) and (containAny(command_line, '.dll') and endsWithAny(command_line, ' StartW', ',StartW')))",
+    "expression": "((endsWithAny(process_path, '\\\\rundll32.exe') or equalsAny(original_file_name, 'RUNDLL32.EXE') or containAny(command_line, 'rundll32.exe', 'rundll32 ')) and (containAny(command_line, '.dll') and endsWithAny(command_line, ' StartW', ' StartW\"', ',StartW', ',StartW\"')))",
     "keywords": [],
     "keywords_regex": "",
     "conversion": "ok"
@@ -27195,7 +27195,7 @@
     "level": "high",
     "status": "test",
     "path": "rules/windows/process_creation/proc_creation_win_msra_process_injection.yml",
-    "expression": "(endsWithAny(parent_process_path, '\\\\msra.exe') and endsWithAny(parent_command_line, 'msra.exe') and endsWithAny(process_path, '\\\\arp.exe', '\\\\cmd.exe', '\\\\net.exe', '\\\\netstat.exe', '\\\\nslookup.exe', '\\\\route.exe', '\\\\schtasks.exe', '\\\\whoami.exe'))",
+    "expression": "(endsWithAny(parent_process_path, '\\\\msra.exe') and endsWithAny(parent_command_line, 'msra.exe', 'msra.exe ', 'msra.exe\"', 'msra.exe\" ') and endsWithAny(process_path, '\\\\arp.exe', '\\\\cmd.exe', '\\\\net.exe', '\\\\netstat.exe', '\\\\nslookup.exe', '\\\\route.exe', '\\\\schtasks.exe', '\\\\whoami.exe'))",
     "keywords": [],
     "keywords_regex": "",
     "conversion": "ok"
@@ -27291,7 +27291,7 @@
     "level": "high",
     "status": "test",
     "path": "rules/windows/process_creation/proc_creation_win_mstsc_run_local_rdp_file_susp_location.yml",
-    "expression": "((endsWithAny(process_path, '\\\\mstsc.exe') or equalsAny(original_file_name, 'mstsc.exe')) and endsWithAny(command_line, '.rdp', '.rdp\"') and containAny(command_line, ':\\\\Users\\\\Public\\\\', ':\\\\Windows\\\\System32\\\\spool\\\\drivers\\\\color', ':\\\\Windows\\\\System32\\\\Tasks_Migrated ', ':\\\\Windows\\\\Tasks\\\\', ':\\\\Windows\\\\Temp\\\\', ':\\\\Windows\\\\Tracing\\\\', '\\\\AppData\\\\Local\\\\Temp\\\\', '\\\\Downloads\\\\'))",
+    "expression": "((endsWithAny(process_path, '\\\\mstsc.exe') or equalsAny(original_file_name, 'mstsc.exe')) and endsWithAny(command_line, '.rdp', '.rdp ', '.rdp\"', '.rdp\" ') and containAny(command_line, ':\\\\Users\\\\Public\\\\', ':\\\\Windows\\\\System32\\\\spool\\\\drivers\\\\color', ':\\\\Windows\\\\System32\\\\Tasks_Migrated ', ':\\\\Windows\\\\Tasks\\\\', ':\\\\Windows\\\\Temp\\\\', ':\\\\Windows\\\\Tracing\\\\', '\\\\AppData\\\\Local\\\\Temp\\\\', '\\\\Downloads\\\\'))",
     "keywords": [],
     "keywords_regex": "",
     "conversion": "ok"
@@ -30651,7 +30651,7 @@
     "level": "high",
     "status": "test",
     "path": "rules/windows/process_creation/proc_creation_win_regedit_export_critical_keys.yml",
-    "expression": "((endsWithAny(process_path, '\\\\regedit.exe') or equalsAny(original_file_name, 'REGEDIT.EXE')) and containAny(command_line, ' -E ') and containAny(command_line, 'hklm', 'hkey_local_machine') and endsWithAny(command_line, '\\\\system', '\\\\sam', '\\\\security'))",
+    "expression": "((endsWithAny(process_path, '\\\\regedit.exe') or equalsAny(original_file_name, 'REGEDIT.EXE')) and containAny(command_line, ' -E ') and containAny(command_line, 'hklm', 'hkey_local_machine') and endsWithAny(command_line, '\\\\sam', '\\\\sam ', '\\\\sam\"', '\\\\sam\" ', '\\\\security', '\\\\security ', '\\\\security\"', '\\\\security\" ', '\\\\system', '\\\\system ', '\\\\system\"', '\\\\system\" '))",
     "keywords": [],
     "keywords_regex": "",
     "conversion": "ok"
@@ -30987,7 +30987,7 @@
     "level": "high",
     "status": "test",
     "path": "rules/windows/process_creation/proc_creation_win_regsvr32_susp_extensions.yml",
-    "expression": "((endsWithAny(process_path, '\\\\regsvr32.exe') or equalsAny(original_file_name, 'REGSVR32.EXE')) and endsWithAny(command_line, '.bin', '.bmp', '.cr2', '.dat', '.eps', '.gif', '.ico', '.jpeg', '.jpg', '.log', '.nef', '.orf', '.png', '.raw', '.rtf', '.sr2', '.temp', '.tif', '.tiff', '.tmp', '.txt'))",
+    "expression": "((endsWithAny(process_path, '\\\\regsvr32.exe') or equalsAny(original_file_name, 'REGSVR32.EXE')) and endsWithAny(command_line, '.bin', '.bin ', '.bin\"', '.bin\" ', '.bmp', '.bmp ', '.bmp\"', '.bmp\" ', '.cr2', '.cr2 ', '.cr2\"', '.cr2\" ', '.dat', '.dat ', '.dat\"', '.dat\" ', '.eps', '.eps ', '.eps\"', '.eps\" ', '.gif', '.gif ', '.gif\"', '.gif\" ', '.ico', '.ico ', '.ico\"', '.ico\" ', '.jpeg', '.jpeg ', '.jpeg\"', '.jpeg\" ', '.jpg', '.jpg ', '.jpg\"', '.jpg\" ', '.log', '.log ', '.log\"', '.log\" ', '.nef', '.nef ', '.nef\"', '.nef\" ', '.orf', '.orf ', '.orf\"', '.orf\" ', '.png', '.png ', '.png\"', '.png\" ', '.raw', '.raw ', '.raw\"', '.raw\" ', '.rtf', '.rtf ', '.rtf\"', '.rtf\" ', '.sr2', '.sr2 ', '.sr2\"', '.sr2\" ', '.temp', '.temp ', '.temp\"', '.temp\" ', '.tif', '.tif ', '.tif\"', '.tif\" ', '.tiff', '.tiff ', '.tiff\"', '.tiff\" ', '.tmp', '.tmp ', '.tmp\"', '.tmp\" ', '.txt', '.txt ', '.txt\"', '.txt\" '))",
     "keywords": [],
     "keywords_regex": "",
     "conversion": "ok"
@@ -33147,7 +33147,7 @@
     "level": "high",
     "status": "test",
     "path": "rules/windows/process_creation/proc_creation_win_susp_bad_opsec_sacrificial_processes.yml",
-    "expression": "((endsWithAny(process_path, '\\\\WerFault.exe') and endsWithAny(command_line, 'WerFault.exe')) or (endsWithAny(process_path, '\\\\rundll32.exe') and endsWithAny(command_line, 'rundll32.exe')) or (endsWithAny(process_path, '\\\\regsvcs.exe') and endsWithAny(command_line, 'regsvcs.exe')) or (endsWithAny(process_path, '\\\\regasm.exe') and endsWithAny(command_line, 'regasm.exe')) or (endsWithAny(process_path, '\\\\regsvr32.exe') and endsWithAny(command_line, 'regsvr32.exe'))) and not ((containAny(parent_process_path, '\\\\AppData\\\\Local\\\\Microsoft\\\\EdgeUpdate\\\\Install\\\\{') and endsWithAny(process_path, '\\\\rundll32.exe') and endsWithAny(command_line, 'rundll32.exe')) or (containAny(parent_process_path, '\\\\AppData\\\\Local\\\\BraveSoftware\\\\Brave-Browser\\\\Application\\\\', '\\\\AppData\\\\Local\\\\Google\\\\Chrome\\\\Application\\\\') and endsWithAny(parent_process_path, '\\\\Installer\\\\setup.exe') and containAny(parent_command_line, '--uninstall ') and endsWithAny(process_path, '\\\\rundll32.exe') and endsWithAny(command_line, 'rundll32.exe')))",
+    "expression": "((endsWithAny(process_path, '\\\\WerFault.exe') and endsWithAny(command_line, 'WerFault.exe', 'WerFault.exe ', 'WerFault.exe\"', 'WerFault.exe\" ')) or (endsWithAny(process_path, '\\\\rundll32.exe') and endsWithAny(command_line, 'rundll32.exe', 'rundll32.exe ', 'rundll32.exe\"', 'rundll32.exe\" ')) or (endsWithAny(process_path, '\\\\regsvcs.exe') and endsWithAny(command_line, 'regsvcs.exe', 'regsvcs.exe ', 'regsvcs.exe\"', 'regsvcs.exe\" ')) or (endsWithAny(process_path, '\\\\regasm.exe') and endsWithAny(command_line, 'regasm.exe', 'regasm.exe ', 'regasm.exe\"', 'regasm.exe\" ')) or (endsWithAny(process_path, '\\\\regsvr32.exe') and endsWithAny(command_line, 'regsvr32.exe', 'regsvr32.exe ', 'regsvr32.exe\"', 'regsvr32.exe\" '))) and not ((containAny(parent_process_path, '\\\\AppData\\\\Local\\\\Microsoft\\\\EdgeUpdate\\\\Install\\\\{') and endsWithAny(process_path, '\\\\rundll32.exe') and endsWithAny(command_line, 'rundll32.exe', 'rundll32.exe ', 'rundll32.exe\"', 'rundll32.exe\" ')) or (containAny(parent_process_path, '\\\\AppData\\\\Local\\\\BraveSoftware\\\\Brave-Browser\\\\Application\\\\', '\\\\AppData\\\\Local\\\\Google\\\\Chrome\\\\Application\\\\') and endsWithAny(parent_process_path, '\\\\Installer\\\\setup.exe') and containAny(parent_command_line, '--uninstall ') and endsWithAny(process_path, '\\\\rundll32.exe') and endsWithAny(command_line, 'rundll32.exe', 'rundll32.exe ', 'rundll32.exe\"', 'rundll32.exe\" ')))",
     "keywords": [],
     "keywords_regex": "",
     "conversion": "ok"
@@ -34486,12 +34486,12 @@
   },
   {
     "id": "16c37b52-b141-42a5-a3ea-bbe098444397",
-    "title": "Suspect Svchost Activity",
+    "title": "Svchost Execution Without CLI Flags",
     "platform": "windows",
     "level": "high",
     "status": "test",
     "path": "rules/windows/process_creation/proc_creation_win_svchost_execution_with_no_cli_flags.yml",
-    "expression": "(endsWithAny(command_line, 'svchost.exe') and endsWithAny(process_path, '\\\\svchost.exe')) and not (endsWithAny(parent_process_path, '\\\\rpcnet.exe', '\\\\rpcnetp.exe') or isNull(command_line))",
+    "expression": "(endsWithAny(command_line, 'svchost.exe', 'svchost.exe ', 'svchost.exe\"', 'svchost.exe\" ') and endsWithAny(process_path, '\\\\svchost.exe')) and not ((startsWithAny(parent_process_path, 'C:\\\\ProgramData\\\\Microsoft\\\\Windows Defender\\\\Platform\\\\', 'C:\\\\Program Files\\\\Windows Defender\\\\', 'C:\\\\Program Files (x86)\\\\Windows Defender\\\\') and endsWithAny(parent_process_path, '\\\\MsMpEng.exe')) or (startsWithAny(parent_process_path, 'C:\\\\Windows\\\\System32\\\\', 'C:\\\\Windows\\\\SysWOW64\\\\') and endsWithAny(parent_process_path, '\\\\rpcnet.exe', '\\\\rpcnetp.exe')))",
     "keywords": [],
     "keywords_regex": "",
     "conversion": "ok"
@@ -36735,7 +36735,7 @@
     "level": "high",
     "status": "test",
     "path": "rules/windows/process_creation/proc_creation_win_wuauclt_no_cli_flags_execution.yml",
-    "expression": "((endsWithAny(process_path, '\\\\Wuauclt.exe') or equalsAny(original_file_name, 'Wuauclt.exe')) and endsWithAny(command_line, 'Wuauclt', 'Wuauclt.exe'))",
+    "expression": "((endsWithAny(process_path, '\\\\Wuauclt.exe') or equalsAny(original_file_name, 'Wuauclt.exe')) and endsWithAny(command_line, 'Wuauclt', 'Wuauclt ', 'Wuauclt\"', 'Wuauclt\" ', 'Wuauclt.exe', 'Wuauclt.exe ', 'Wuauclt.exe\"', 'Wuauclt.exe\" '))",
     "keywords": [],
     "keywords_regex": "",
     "conversion": "ok"
@@ -38547,7 +38547,7 @@
     "level": "high",
     "status": "test",
     "path": "rules/windows/ps_script/posh_ps_remotefxvgpudisablement_abuse.yml",
-    "expression": "startsWithAny(script_block_text, 'function Get-VMRemoteFXPhysicalVideoAdapter {')",
+    "expression": "containAny(script_block_text, 'function Get-VMRemoteFXPhysicalVideoAdapter {')",
     "keywords": [],
     "keywords_regex": "",
     "conversion": "ok"
@@ -39687,7 +39687,7 @@
     "level": "high",
     "status": "experimental",
     "path": "rules/windows/registry_delete/registry_delete_runmru.yml",
-    "expression": "endsWithAny(registry_key, '\\\\Software\\\\Microsoft\\\\Windows\\\\CurrentVersion\\\\Explorer\\\\RunMRU')",
+    "expression": "(endsWithAny(registry_key, '\\\\Software\\\\Microsoft\\\\Windows\\\\CurrentVersion\\\\Explorer\\\\RunMRU') or containAny(registry_key, '\\\\Software\\\\Microsoft\\\\Windows\\\\CurrentVersion\\\\Explorer\\\\RunMRU\\\\'))",
     "keywords": [],
     "keywords_regex": "",
     "conversion": "ok"
@@ -39784,18 +39784,6 @@
     "status": "test",
     "path": "rules/windows/registry_event/registry_event_apt_pandemic.yml",
     "expression": "containAny(registry_key, '\\\\SYSTEM\\\\CurrentControlSet\\\\services\\\\null\\\\Instance')",
-    "keywords": [],
-    "keywords_regex": "",
-    "conversion": "ok"
-  },
-  {
-    "id": "6ea3bf32-9680-422d-9f50-e90716b12a66",
-    "title": "UAC Bypass Via Wsreset",
-    "platform": "windows",
-    "level": "high",
-    "status": "test",
-    "path": "rules/windows/registry_event/registry_event_bypass_via_wsreset.yml",
-    "expression": "endsWithAny(registry_key, '\\\\AppX82a6gwre4fdg3bt635tn5ctqjf8msdd2\\\\Shell\\\\open\\\\command')",
     "keywords": [],
     "keywords_regex": "",
     "conversion": "ok"
@@ -40527,7 +40515,7 @@
     "level": "high",
     "status": "test",
     "path": "rules/windows/registry_set/registry_set_bypass_uac_using_eventviewer.yml",
-    "expression": "endsWithAny(registry_key, '_Classes\\\\mscfile\\\\shell\\\\open\\\\command\\\\(Default)') and not startsWithAny(registry_value, '%SystemRoot%\\\\system32\\\\mmc.exe \"%1\" %')",
+    "expression": "endsWithAny(registry_key, '\\\\mscfile\\\\shell\\\\open\\\\command\\\\(Default)') and not startsWithAny(registry_value, '%SystemRoot%\\\\system32\\\\mmc.exe \"%1\" %', '%%SystemRoot%%\\\\system32\\\\mmc.exe \"%%1\" %%')",
     "keywords": [],
     "keywords_regex": "",
     "conversion": "ok"
@@ -40540,6 +40528,18 @@
     "status": "test",
     "path": "rules/windows/registry_set/registry_set_bypass_uac_using_silentcleanup_task.yml",
     "expression": "endsWithAny(registry_key, '\\\\Environment\\\\windir') and not equalsAny(registry_value, '%SystemRoot%')",
+    "keywords": [],
+    "keywords_regex": "",
+    "conversion": "ok"
+  },
+  {
+    "id": "6ea3bf32-9680-422d-9f50-e90716b12a66",
+    "title": "UAC Bypass Via Wsreset",
+    "platform": "windows",
+    "level": "high",
+    "status": "test",
+    "path": "rules/windows/registry_set/registry_set_bypass_via_wsreset.yml",
+    "expression": "endsWithAny(registry_key, '\\\\AppX82a6gwre4fdg3bt635tn5ctqjf8msdd2\\\\Shell\\\\open\\\\command\\\\(Default)')",
     "keywords": [],
     "keywords_regex": "",
     "conversion": "ok"
@@ -42717,18 +42717,6 @@
     "conversion": "ok"
   },
   {
-    "id": "7c81fec3-1c1d-43b0-996a-46753041b1b6",
-    "title": "UAC Bypass via Event Viewer",
-    "platform": "windows",
-    "level": "high",
-    "status": "test",
-    "path": "rules/windows/registry_set/registry_set_uac_bypass_eventvwr.yml",
-    "expression": "endsWithAny(registry_key, '\\\\mscfile\\\\shell\\\\open\\\\command')",
-    "keywords": [],
-    "keywords_regex": "",
-    "conversion": "ok"
-  },
-  {
     "id": "5b872a46-3b90-45c1-8419-f675db8053aa",
     "title": "UAC Bypass via Sdclt",
     "platform": "windows",
@@ -44084,7 +44072,7 @@
     "expression": "",
     "keywords": [],
     "keywords_regex": "",
-    "conversion": "unsupported: modifier expand on SubjectAccountName"
+    "conversion": "unsupported: modifier expand on SubjectUserName"
   },
   {
     "id": "e15bc294-ae2a-45ad-b7d6-637b33868bde",
@@ -44096,7 +44084,7 @@
     "expression": "",
     "keywords": [],
     "keywords_regex": "",
-    "conversion": "unsupported: modifier expand on SubjectAccountName"
+    "conversion": "unsupported: modifier expand on SubjectUserName"
   },
   {
     "id": "d3abac66-f11c-4ed0-8acb-50cc29c97eed",

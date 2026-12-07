@@ -1,13 +1,13 @@
 {
   "upstream_repo": "SigmaHQ/sigma",
   "upstream_branch": "master",
-  "upstream_commit": "89d7fbec8e1702391a9ac36a685b9afacecd22f3",
-  "fetched_at": "2026-12-06T10:37:49+00:00",
+  "upstream_commit": "76e3698604b4a183c12c8f358bd106b099cc4fda",
+  "fetched_at": "2026-12-07T11:49:59+00:00",
   "layout": "platform",
-  "rule_files": 3807,
-  "indexed_rules": 3807,
+  "rule_files": 3806,
+  "indexed_rules": 3806,
   "rules_per_platform": {
-    "windows": 2896,
+    "windows": 2895,
     "cloud": 263,
     "linux": 249,
     "web": 145,

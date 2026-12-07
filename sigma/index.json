@@ -10934,7 +10934,7 @@
     ],
     "author": "pH-T (Nextron Systems)",
     "date": "2022-07-26",
-    "modified": "2023-06-16",
+    "modified": "2026-12-01",
     "description": "Detects suspicious process command line that uses base64 encoded input for execution with a shell",
     "path": "rules/linux/process_creation/proc_creation_lnx_base64_execution.yml",
     "upstream_path": "rules/linux/process_creation/proc_creation_lnx_base64_execution.yml"
@@ -12200,7 +12200,7 @@
     ],
     "author": "Alejandro Ortuno, oscd.community, CheraghiMilad",
     "date": "2020-10-08",
-    "modified": "2026-11-03",
+    "modified": "2026-12-01",
     "description": "Detects attempts to enumerate local user accounts via common Linux utilities and sensitive file access.\nAdversaries may read files such as /etc/passwd, /etc/shadow, and /etc/sudoers, or use tools like getent,\nid, who, and finger to identify accounts and privilege levels on a compromised system.",
     "path": "rules/linux/process_creation/proc_creation_lnx_local_account.yml",
     "upstream_path": "rules/linux/process_creation/proc_creation_lnx_local_account.yml"
@@ -13469,7 +13469,7 @@
     ],
     "author": "Florian Roth (Nextron Systems)",
     "date": "2022-03-14",
-    "modified": "2022-07-26",
+    "modified": "2026-12-01",
     "description": "Detects suspicious process command line that starts with a shell that executes something and finally gets piped into another shell",
     "path": "rules/linux/process_creation/proc_creation_lnx_susp_pipe_shell.yml",
     "upstream_path": "rules/linux/process_creation/proc_creation_lnx_susp_pipe_shell.yml"
@@ -13609,7 +13609,7 @@
     ],
     "author": "@d4ns4n_ (Wuerth-Phoenix)",
     "date": "2023-05-30",
-    "modified": "2026-03-18",
+    "modified": "2026-12-01",
     "description": "Detects changes of sensitive and critical files. Monitors files that you don't expect to change without planning on Linux system.\nThese files include, but are not limited to, system configuration files, authentication files, and critical application files.\nAttackers often target these files to maintain persistence, escalate privileges, or disrupt system operations.",
     "path": "rules/linux/process_creation/proc_creation_lnx_susp_sensitive_file_access.yml",
     "upstream_path": "rules/linux/process_creation/proc_creation_lnx_susp_sensitive_file_access.yml"
@@ -27868,7 +27868,7 @@
     ],
     "author": "frack113, Nasreddine Bencherchali (Nextron Systems)",
     "date": "2023-03-17",
-    "modified": "2025-07-04",
+    "modified": "2026-12-01",
     "description": "Detects PowerShell creating a binary executable or a script file.",
     "path": "rules/windows/file_event/file_event_win_powershell_drop_binary_or_script.yml",
     "upstream_path": "rules/windows/file/file_event/file_event_win_powershell_drop_binary_or_script.yml"
@@ -40411,7 +40411,7 @@
     ],
     "author": "Kyaw Min Thein, Furkan Caliskan (@caliskanfurkan_)",
     "date": "2020-06-22",
-    "modified": "2023-10-11",
+    "modified": "2026-12-01",
     "description": "Detects the malicious use of a control panel item",
     "path": "rules/windows/process_creation/proc_creation_win_control_panel_item.yml",
     "upstream_path": "rules/windows/process_creation/proc_creation_win_control_panel_item.yml"
@@ -40780,7 +40780,7 @@
     ],
     "author": "Nasreddine Bencherchali (Nextron Systems)",
     "date": "2023-05-05",
-    "modified": "2026-03-29",
+    "modified": "2026-12-01",
     "description": "Detects potentially suspicious file download from file sharing domains using curl.exe",
     "path": "rules/windows/process_creation/proc_creation_win_curl_download_susp_file_sharing_domains.yml",
     "upstream_path": "rules/windows/process_creation/proc_creation_win_curl_download_susp_file_sharing_domains.yml"
@@ -44396,7 +44396,7 @@
     ],
     "author": "Wojciech Lesicki",
     "date": "2021-06-01",
-    "modified": "2022-09-16",
+    "modified": "2026-12-01",
     "description": "Rundll32 can be use by Cobalt Strike with StartW function to load DLLs from the command line.",
     "path": "rules/windows/process_creation/proc_creation_win_hktl_cobaltstrike_load_by_rundll32.yml",
     "upstream_path": "rules/windows/process_creation/proc_creation_win_hktl_cobaltstrike_load_by_rundll32.yml"
@@ -51142,7 +51142,7 @@
     ],
     "author": "Alexander McDonald",
     "date": "2022-06-24",
-    "modified": "2023-02-03",
+    "modified": "2026-12-01",
     "description": "Detects potential process injection via Microsoft Remote Asssistance (Msra.exe) by looking at suspicious child processes spawned from the aforementioned process. It has been a target used by many threat actors and used for discovery and persistence tactics",
     "path": "rules/windows/process_creation/proc_creation_win_msra_process_injection.yml",
     "upstream_path": "rules/windows/process_creation/proc_creation_win_msra_process_injection.yml"
@@ -51326,7 +51326,7 @@
     ],
     "author": "Nasreddine Bencherchali (Nextron Systems)",
     "date": "2023-04-18",
-    "modified": "",
+    "modified": "2026-12-01",
     "description": "Detects potential RDP connection via Mstsc using a local \".rdp\" file located in suspicious locations.",
     "path": "rules/windows/process_creation/proc_creation_win_mstsc_run_local_rdp_file_susp_location.yml",
     "upstream_path": "rules/windows/process_creation/proc_creation_win_mstsc_run_local_rdp_file_susp_location.yml"
@@ -57674,7 +57674,7 @@
     ],
     "author": "Oddvar Moe, Sander Wiebing, oscd.community",
     "date": "2020-10-12",
-    "modified": "2024-03-13",
+    "modified": "2026-12-01",
     "description": "Detects the export of a crital Registry key to a file.",
     "path": "rules/windows/process_creation/proc_creation_win_regedit_export_critical_keys.yml",
     "upstream_path": "rules/windows/process_creation/proc_creation_win_regedit_export_critical_keys.yml"
@@ -58302,7 +58302,7 @@
     ],
     "author": "Florian Roth (Nextron Systems), frack113",
     "date": "2021-11-29",
-    "modified": "2025-08-27",
+    "modified": "2026-12-01",
     "description": "Detects the execution of REGSVR32.exe with DLL files masquerading as other files",
     "path": "rules/windows/process_creation/proc_creation_win_regsvr32_susp_extensions.yml",
     "upstream_path": "rules/windows/process_creation/proc_creation_win_regsvr32_susp_extensions.yml"
@@ -62454,7 +62454,7 @@
     ],
     "author": "Oleg Kolesnikov @securonix invrep_de, oscd.community, Florian Roth (Nextron Systems), Christian Burkard (Nextron Systems)",
     "date": "2020-10-23",
-    "modified": "2024-08-15",
+    "modified": "2026-12-01",
     "description": "Detects attackers using tooling with bad opsec defaults.\nE.g. spawning a sacrificial process to inject a capability into the process without taking into account how the process is normally run.\nOne trivial example of this is using rundll32.exe without arguments as a sacrificial process (default in CS, now highlighted by c2lint), running WerFault without arguments (Kraken - credit am0nsec), and other examples.",
     "path": "rules/windows/process_creation/proc_creation_win_susp_bad_opsec_sacrificial_processes.yml",
     "upstream_path": "rules/windows/process_creation/proc_creation_win_susp_bad_opsec_sacrificial_processes.yml"
@@ -64976,7 +64976,7 @@
   },
   {
     "id": "16c37b52-b141-42a5-a3ea-bbe098444397",
-    "title": "Suspect Svchost Activity",
+    "title": "Svchost Execution Without CLI Flags",
     "platform": "windows",
     "ruleset": "core",
     "status": "test",
@@ -64992,8 +64992,8 @@
     ],
     "author": "David Burkett, @signalblur",
     "date": "2019-12-28",
-    "modified": "2022-06-27",
-    "description": "It is extremely abnormal for svchost.exe to spawn without any CLI arguments and is normally observed when a malicious process spawns the process and injects code into the process memory space.",
+    "modified": "2026-12-01",
+    "description": "Detects svchost.exe execution where the CommandLine contains no flags after the executable name.\nLegitimate svchost instances always include service group flags (e.g. \"-k NetworkService\"), so a\nCommandLine ending at the executable path is abnormal and may indicate a malicious process spawning\nsvchost for code injection or other malicious activity.",
     "path": "rules/windows/process_creation/proc_creation_win_svchost_execution_with_no_cli_flags.yml",
     "upstream_path": "rules/windows/process_creation/proc_creation_win_svchost_execution_with_no_cli_flags.yml"
   },
@@ -69248,7 +69248,7 @@
     ],
     "author": "Florian Roth (Nextron Systems)",
     "date": "2022-02-26",
-    "modified": "2023-11-11",
+    "modified": "2026-12-01",
     "description": "Detects suspicious Windows Update Agent activity in which a wuauclt.exe process command line doesn't contain any command line flags",
     "path": "rules/windows/process_creation/proc_creation_win_wuauclt_no_cli_flags_execution.yml",
     "upstream_path": "rules/windows/process_creation/proc_creation_win_wuauclt_no_cli_flags_execution.yml"
@@ -72735,7 +72735,7 @@
     ],
     "author": "Nasreddine Bencherchali (Nextron Systems)",
     "date": "2023-05-09",
-    "modified": "",
+    "modified": "2026-12-01",
     "description": "Detects PowerShell module creation where the module Contents are set to \"function Get-VMRemoteFXPhysicalVideoAdapter\". This could be a sign of potential abuse of the \"RemoteFXvGPUDisablement.exe\" binary which is known to be vulnerable to module load-order hijacking.",
     "path": "rules/windows/ps_script/posh_ps_remotefxvgpudisablement_abuse.yml",
     "upstream_path": "rules/windows/powershell/powershell_script/posh_ps_remotefxvgpudisablement_abuse.yml"
@@ -74864,8 +74864,8 @@
     ],
     "author": "Swachchhanda Shrawan Poudel (Nextron Systems)",
     "date": "2025-09-25",
-    "modified": "",
-    "description": "Detects attempts to delete the RunMRU registry key, which stores the history of commands executed via the run dialog.\nIn the clickfix techniques, the phishing lures instruct users to open a run dialog through (Win + R) and execute malicious commands.\nAdversaries may delete this key to cover their tracks after executing commands.",
+    "modified": "2026-12-01",
+    "description": "Detects attempts to delete the RunMRU registry key or its values, which stores the history of commands executed via the run dialog.\nIn the clickfix techniques, the phishing lures instruct users to open a run dialog through (Win + R) and execute malicious commands.\nAdversaries may delete this key to cover their tracks after executing commands.",
     "path": "rules/windows/registry_delete/registry_delete_runmru.yml",
     "upstream_path": "rules/windows/registry/registry_delete/registry_delete_runmru.yml"
   },
@@ -75060,28 +75060,6 @@
     "description": "Detects Pandemic Windows Implant",
     "path": "rules/windows/registry_event/registry_event_apt_pandemic.yml",
     "upstream_path": "rules-emerging-threats/2017/TA/Pandemic/registry_event_apt_pandemic.yml"
-  },
-  {
-    "id": "6ea3bf32-9680-422d-9f50-e90716b12a66",
-    "title": "UAC Bypass Via Wsreset",
-    "platform": "windows",
-    "ruleset": "core",
-    "status": "test",
-    "level": "high",
-    "type": "detection",
-    "product": "windows",
-    "category": "registry_event",
-    "service": "",
-    "tags": [
-      "attack.privilege-escalation",
-      "attack.t1548.002"
-    ],
-    "author": "oscd.community, Dmitry Uchakin",
-    "date": "2020-10-07",
-    "modified": "2021-11-27",
-    "description": "Unfixed method for UAC bypass from Windows 10. WSReset.exe file associated with the Windows Store. It will run a binary file contained in a low-privilege registry.",
-    "path": "rules/windows/registry_event/registry_event_bypass_via_wsreset.yml",
-    "upstream_path": "rules/windows/registry/registry_event/registry_event_bypass_via_wsreset.yml"
   },
   {
     "id": "b6d235fc-1d38-4b12-adbe-325f06728f37",
@@ -76491,8 +76469,8 @@
     ],
     "author": "frack113",
     "date": "2022-01-05",
-    "modified": "2023-08-17",
-    "description": "Bypasses User Account Control using Event Viewer and a relevant Windows Registry modification",
+    "modified": "2026-12-02",
+    "description": "Detects registry modifications to the mscfile shell open command key, which can be abused to bypass UAC by hijacking the Event Viewer (eventvwr.exe) registry lookup.",
     "path": "rules/windows/registry_set/registry_set_bypass_uac_using_eventviewer.yml",
     "upstream_path": "rules/windows/registry/registry_set/registry_set_bypass_uac_using_eventviewer.yml"
   },
@@ -76517,6 +76495,28 @@
     "description": "Detects the setting of the environment variable \"windir\" to a non default value.\nAttackers often abuse this variable in order to trigger a UAC bypass via the \"SilentCleanup\" task.\nThe SilentCleanup task located in %windir%\\system32\\cleanmgr.exe is an auto-elevated task that can be abused to elevate any file with administrator privileges without prompting UAC.",
     "path": "rules/windows/registry_set/registry_set_bypass_uac_using_silentcleanup_task.yml",
     "upstream_path": "rules/windows/registry/registry_set/registry_set_bypass_uac_using_silentcleanup_task.yml"
+  },
+  {
+    "id": "6ea3bf32-9680-422d-9f50-e90716b12a66",
+    "title": "UAC Bypass Via Wsreset",
+    "platform": "windows",
+    "ruleset": "core",
+    "status": "test",
+    "level": "high",
+    "type": "detection",
+    "product": "windows",
+    "category": "registry_set",
+    "service": "",
+    "tags": [
+      "attack.privilege-escalation",
+      "attack.t1548.002"
+    ],
+    "author": "oscd.community, Dmitry Uchakin",
+    "date": "2020-10-07",
+    "modified": "2026-12-01",
+    "description": "Unfixed method for UAC bypass from Windows 10. WSReset.exe file associated with the Windows Store. It will run a binary file contained in a low-privilege registry.",
+    "path": "rules/windows/registry_set/registry_set_bypass_via_wsreset.yml",
+    "upstream_path": "rules/windows/registry/registry_set/registry_set_bypass_via_wsreset.yml"
   },
   {
     "id": "509e84b9-a71a-40e0-834f-05470369bd1e",
@@ -80641,29 +80641,6 @@
     "upstream_path": "rules/windows/registry/registry_set/registry_set_turn_on_dev_features.yml"
   },
   {
-    "id": "7c81fec3-1c1d-43b0-996a-46753041b1b6",
-    "title": "UAC Bypass via Event Viewer",
-    "platform": "windows",
-    "ruleset": "core",
-    "status": "test",
-    "level": "high",
-    "type": "detection",
-    "product": "windows",
-    "category": "registry_set",
-    "service": "",
-    "tags": [
-      "attack.privilege-escalation",
-      "attack.t1548.002",
-      "car.2019-04-001"
-    ],
-    "author": "Florian Roth (Nextron Systems)",
-    "date": "2017-03-19",
-    "modified": "2023-09-28",
-    "description": "Detects UAC bypass method using Windows event viewer",
-    "path": "rules/windows/registry_set/registry_set_uac_bypass_eventvwr.yml",
-    "upstream_path": "rules/windows/registry/registry_set/registry_set_uac_bypass_eventvwr.yml"
-  },
-  {
     "id": "5b872a46-3b90-45c1-8419-f675db8053aa",
     "title": "UAC Bypass via Sdclt",
     "platform": "windows",
@@ -83325,7 +83302,7 @@
     ],
     "author": "Swachchhanda Shrawan Poudel (Nextron Systems)",
     "date": "2025-05-24",
-    "modified": "",
+    "modified": "2026-12-07",
     "description": "Detects modifications to the msDS-ManagedAccountPrecededByLink attribute, which may indicate an attempted or successful abuse of the BaD-Successor msDS-DelegatedManagedServiceAccount (DMSA) vulnerability.\nThe DMSA is a new object class introduced in Windows Server 2025 that allows administrators to delegate the management of service accounts to other users or groups.\nChanges to this attribute by suspicious accounts or outside of normal administrative workflows are a strong signal of an attempted or successful abuse.\nIf it is indeed modified by an account that is not typically responsible for such changes, it could indicate an attempt to exploit the BaD-Successor vulnerability for privilege escalation within the Windows Server 2025 Active Directory environment.",
     "path": "rules/windows/security/win_security_modification_of_msds_dmsa_link_attribute.yml",
     "upstream_path": "rules-placeholder/windows/builtin/security/win_security_modification_of_msds_dmsa_link_attribute.yml"
@@ -83351,7 +83328,7 @@
     ],
     "author": "Swachchhanda Shrawan Poudel (Nextron Systems)",
     "date": "2025-05-24",
-    "modified": "",
+    "modified": "2026-12-07",
     "description": "Detects the creation of new msDS-DelegatedManagedServiceAccount objects, which could indicate potential abuse of privilege escalation vulnerabilities in Windows Server 2025.\nThe msDS-DelegatedManagedServiceAccount (DMSA) is a new object class introduced in Windows Server 2025 that allows administrators to delegate the management of service accounts to other users or groups.\nAttackers may exploit this feature to create unauthorized service accounts with elevated privileges, leading to privilege escalation within the Active Directory environment.\nIt is highly suspicious if an msDS-DelegatedManagedServiceAccount object is created without proper authorization or in an unexpected context, such as by a non-administrative user or outside of normal administrative workflows.\nSo, it's a good idea to look out for accounts that are not typically responsible for service account creation to detect potential abuse of this feature.",
     "path": "rules/windows/security/win_security_msds_dmsa_object_creation.yml",
     "upstream_path": "rules-placeholder/windows/builtin/security/win_security_msds_dmsa_object_creation.yml"
