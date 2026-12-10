@@ -22048,7 +22048,7 @@
     ],
     "author": "Michael Haag, Swachchhanda Shrawan Poudel (Nextron Systems)",
     "date": "2025-11-03",
-    "modified": "",
+    "modified": "2026-12-10",
     "description": "Detects the installation of MSIX/AppX packages with full trust privileges which run with elevated privileges outside normal AppX container restrictions",
     "path": "rules/windows/appxdeployment-server/win_appxdeployment_server_full_trust_package_installation.yml",
     "upstream_path": "rules/windows/builtin/appxdeployment_server/win_appxdeployment_server_full_trust_package_installation.yml"
@@ -22910,7 +22910,7 @@
     ],
     "author": "Perez Diego (@darkquassar), oscd.community",
     "date": "2019-10-27",
-    "modified": "2025-07-08",
+    "modified": "2026-12-10",
     "description": "Detects uncommon processes creating remote threads.",
     "path": "rules/windows/create_remote_thread/create_remote_thread_win_susp_uncommon_source_image.yml",
     "upstream_path": "rules/windows/create_remote_thread/create_remote_thread_win_susp_uncommon_source_image.yml"
@@ -76309,7 +76309,7 @@
     ],
     "author": "Victor Sergeev, Daniil Yugoslavskiy, Gleb Sukhodolskiy, Timur Zinniatullin, oscd.community, Tim Shelton, frack113 (split)",
     "date": "2019-10-25",
-    "modified": "2025-12-08",
+    "modified": "2026-12-10",
     "description": "Detects modification of autostart extensibility point (ASEP) in registry.",
     "path": "rules/windows/registry_set/registry_set_asep_reg_keys_modification_wow6432node.yml",
     "upstream_path": "rules/windows/registry/registry_set/registry_set_asep_reg_keys_modification_wow6432node.yml"
