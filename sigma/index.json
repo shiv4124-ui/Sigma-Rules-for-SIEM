@@ -39814,7 +39814,7 @@
     ],
     "author": "xknow @xknow_infosec, Tim Shelton",
     "date": "2020-06-11",
-    "modified": "2023-03-06",
+    "modified": "2026-12-15",
     "description": "Detects potential path traversal attempt via cmd.exe. Could indicate possible command/argument confusion/hijacking",
     "path": "rules/windows/process_creation/proc_creation_win_cmd_path_traversal.yml",
     "upstream_path": "rules/windows/process_creation/proc_creation_win_cmd_path_traversal.yml"
@@ -44465,7 +44465,7 @@
     ],
     "author": "Florian Roth (Nextron Systems), Jonhnathan Ribeiro, oscd.community",
     "date": "2020-06-04",
-    "modified": "2023-02-21",
+    "modified": "2026-12-15",
     "description": "Detects suspicious command lines used in Covenant luanchers",
     "path": "rules/windows/process_creation/proc_creation_win_hktl_covenant.yml",
     "upstream_path": "rules/windows/process_creation/proc_creation_win_hktl_covenant.yml"
@@ -50286,7 +50286,7 @@
     ],
     "author": "@kostastsale",
     "date": "2023-07-16",
-    "modified": "",
+    "modified": "2026-12-15",
     "description": "Detects the redirection of Ursnif discovery commands as part of the initial execution of the malware.",
     "path": "rules/windows/process_creation/proc_creation_win_malware_ursnif_cmd_redirection.yml",
     "upstream_path": "rules-emerging-threats/2023/Malware/Ursnif/proc_creation_win_malware_ursnif_cmd_redirection.yml"
@@ -64460,7 +64460,7 @@
     ],
     "author": "@kostastsale",
     "date": "2023-02-15",
-    "modified": "2024-08-13",
+    "modified": "2026-12-15",
     "description": "This is a threat-hunting query to collect information related to the interactive execution of a script from inside a compressed file (zip/rar). Windows will automatically run the script using scripting interpreters such as wscript and cscript binaries.\n\nFrom the query below, the child process is the script interpreter that will execute the script. The script extension is also a set of standard extensions that Windows OS recognizes. Selections 1-3 contain three different execution scenarios.\n    1. Compressed file opened using 7zip.\n    2. Compressed file opened using WinRar.\n    3. Compressed file opened using native windows File Explorer capabilities.\n\nWhen the malicious script is double-clicked, it will be extracted to the respected directories as signified by the CommandLine on each of the three Selections. It will then be executed using the relevant script interpreter.\"",
     "path": "rules/windows/process_creation/proc_creation_win_susp_script_exec_from_compressed_parent.yml",
     "upstream_path": "rules-threat-hunting/windows/process_creation/proc_creation_win_susp_script_exec_from_compressed_parent.yml"

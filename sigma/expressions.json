@@ -21373,7 +21373,7 @@
     "level": "high",
     "status": "test",
     "path": "rules/windows/process_creation/proc_creation_win_cmd_path_traversal.yml",
-    "expression": "((endsWithAny(parent_process_path, '\\\\cmd.exe') or endsWithAny(process_path, '\\\\cmd.exe') or equalsAny(original_file_name, 'cmd.exe')) and (containAny(parent_command_line, '/c', '/k', '/r') or containAny(command_line, '/c', '/k', '/r')) and (equalsAny(parent_command_line, '/../../') or containAny(command_line, '/../../'))) and not containAny(command_line, '\\\\Tasktop\\\\keycloak\\\\bin\\\\/../../jre\\\\bin\\\\java')",
+    "expression": "((endsWithAny(parent_process_path, '\\\\cmd.exe') or endsWithAny(process_path, '\\\\cmd.exe') or equalsAny(original_file_name, 'cmd.exe')) and (containAny(parent_command_line, '/c', '/k', '/r') or containAny(command_line, '/c', '/k', '/r')) and (containAny(parent_command_line, '/../../') or containAny(command_line, '/../../'))) and not containAny(command_line, '\\\\Tasktop\\\\keycloak\\\\bin\\\\/../../jre\\\\bin\\\\java')",
     "keywords": [],
     "keywords_regex": "",
     "conversion": "ok"
@@ -23749,7 +23749,7 @@
     "level": "high",
     "status": "test",
     "path": "rules/windows/process_creation/proc_creation_win_hktl_covenant.yml",
-    "expression": "((containAll(command_line, '-Sta', '-Nop', '-Window', 'Hidden') and containAny(command_line, '-Command', '-EncodedCommand')) or containAny(command_line, 'sv o (New-Object IO.MemorySteam);sv d ', 'mshta file.hta', 'GruntHTTP', '-EncodedCommand cwB2ACAAbwAgA'))",
+    "expression": "((containAll(command_line, '-Sta', '-Nop', '-Window', 'Hidden') and containAny(command_line, '-Command', '-EncodedCommand')) or containAny(command_line, 'sv o (New-Object IO.MemoryStream);sv d ', 'mshta file.hta', 'GruntHTTP', '-EncodedCommand cwB2ACAAbwAgA'))",
     "keywords": [],
     "keywords_regex": "",
     "conversion": "ok"
@@ -26751,7 +26751,7 @@
     "level": "high",
     "status": "test",
     "path": "rules/windows/process_creation/proc_creation_win_malware_ursnif_cmd_redirection.yml",
-    "expression": "(endsWithAny(parent_process_path, '\\\\explorer.exe') and endsWithAny(process_path, '\\\\cmd.exe') and containAll(command_line, '/C ', ' >> *\\\\AppData\\\\local\\\\temp\\\\*.bin'))",
+    "expression": "(endsWithAny(parent_process_path, '\\\\explorer.exe') and endsWithAny(process_path, '\\\\cmd.exe') and containAll(command_line, '/C ', ' >> *\\\\\\\\AppData\\\\\\\\local\\\\\\\\temp\\\\\\\\*.bin'))",
     "keywords": [],
     "keywords_regex": "",
     "conversion": "ok"
@@ -34215,7 +34215,7 @@
     "level": "medium",
     "status": "test",
     "path": "rules/windows/process_creation/proc_creation_win_susp_script_exec_from_compressed_parent.yml",
-    "expression": "((endsWithAny(parent_process_path, '\\\\7z*.exe') and containAny(command_line, '\\\\AppData\\\\local\\\\temp\\\\7z*\\\\')) or (endsWithAny(parent_process_path, '\\\\winrar.exe') and containAny(command_line, '\\\\AppData\\\\local\\\\temp\\\\rar*\\\\')) or (endsWithAny(parent_process_path, '\\\\explorer.exe') and containAny(command_line, '\\\\AppData\\\\local\\\\temp\\\\*.rar\\\\', '\\\\AppData\\\\local\\\\temp\\\\*.zip\\\\'))) and (endsWithAny(process_path, '\\\\cscript.exe', '\\\\mshta.exe', '\\\\powershell.exe', '\\\\pwsh.exe', '\\\\wscript.exe') and endsWithAny(command_line, '.hta', '.js', '.jse', '.ps1', '.vbe', '.vbs', '.wsf', '.wsh'))",
+    "expression": "((endsWithAny(parent_process_path, '\\\\7z*.exe') and containAny(command_line, '\\\\AppData\\\\local\\\\temp\\\\7z*\\\\')) or (endsWithAny(parent_process_path, '\\\\winrar.exe') and containAny(command_line, '\\\\AppData\\\\local\\\\temp\\\\rar*\\\\')) or (endsWithAny(parent_process_path, '\\\\explorer.exe') and containAny(command_line, '\\\\\\\\AppData\\\\\\\\local\\\\\\\\temp\\\\\\\\*.rar\\\\\\\\', '\\\\\\\\AppData\\\\\\\\local\\\\\\\\temp\\\\\\\\*.zip\\\\\\\\'))) and (endsWithAny(process_path, '\\\\cscript.exe', '\\\\mshta.exe', '\\\\powershell.exe', '\\\\pwsh.exe', '\\\\wscript.exe') and endsWithAny(command_line, '.hta', '.js', '.jse', '.ps1', '.vbe', '.vbs', '.wsf', '.wsh'))",
     "keywords": [],
     "keywords_regex": "",
     "conversion": "ok"
