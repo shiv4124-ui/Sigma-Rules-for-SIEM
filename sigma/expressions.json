@@ -7384,6 +7384,18 @@
     "conversion": "ok"
   },
   {
+    "id": "818f7b24-0fba-4c49-a073-8b755573b9c7",
+    "title": "Suspicious Web Server Child Process - Linux",
+    "platform": "linux",
+    "level": "high",
+    "status": "test",
+    "path": "rules/linux/process_creation/proc_creation_lnx_susp_webserver_child_process.yml",
+    "expression": "(endsWithAny(parent_process_path, '/apache', '/apache2', '/caddy', '/frankenphp', '/gunicorn', '/httpd', '/lighttpd', '/nginx', '/node', '/nodejs', '/passenger', '/php', '/php-cgi', '/php-fpm', '/bin/rr', '/tomcat', '/unicorn', '/unit', '/uwsgi') or (endsWithAny(parent_process_path, '/java') and containAny(parent_command_line, 'tomcat', 'websphere'))) and ((endsWithAny(process_path, '/ash', '/bash', '/busybox', '/csh', '/dash', '/ksh', '/sh', '/tcsh', '/zsh') and containAny(command_line, '-c id', '-c \"id', ';id', 'cat /etc/', 'crontab', 'curl ', 'hostname', 'id;', 'id\"', 'ifconfig', 'iptables', 'perl', 'python', 'ruby', 'uname', 'wget ', 'whoami')) or (endsWithAny(process_path, '/bin/cat', '/bin/crontab', '/uname', '/curl', '/hostname', '/ifconfig', '/ip', '/iptables', '/netstat', '/pwd', '/route', '/wget', '/whoami', '/perl', '/ruby') or containAny(process_path, '/python'))) and not (endsWithAny(parent_process_path, '/node') and containAny(command_line, 'ip neigh show'))",
+    "keywords": [],
+    "keywords_regex": "",
+    "conversion": "ok"
+  },
+  {
     "id": "42df45e7-e6e9-43b5-8f26-bec5b39cc239",
     "title": "System Information Discovery",
     "platform": "linux",
@@ -7511,18 +7523,6 @@
     "status": "test",
     "path": "rules/linux/process_creation/proc_creation_lnx_vim_shell_execution.yml",
     "expression": "((endsWithAny(process_path, '/rvim', '/vi', '/vim', '/vimdiff') and containAny(command_line, ' --cmd ', ' -c')) and containAny(command_line, ':!/', ':!$', ':!..', ':lua ', ':py ', ':shell', '/bin/bash', '/bin/dash', '/bin/fish', '/bin/sh', '/bin/csh', '/bin/ksh', '/bin/zsh', '/bin/tmux'))",
-    "keywords": [],
-    "keywords_regex": "",
-    "conversion": "ok"
-  },
-  {
-    "id": "818f7b24-0fba-4c49-a073-8b755573b9c7",
-    "title": "Linux Webshell Indicators",
-    "platform": "linux",
-    "level": "high",
-    "status": "test",
-    "path": "rules/linux/process_creation/proc_creation_lnx_webshell_detection.yml",
-    "expression": "(endsWithAny(parent_process_path, '/httpd', '/lighttpd', '/nginx', '/apache2', '/node', '/caddy') or containAll(parent_command_line, '/bin/java', 'tomcat') or containAll(parent_command_line, '/bin/java', 'websphere')) and endsWithAny(process_path, '/whoami', '/ifconfig', '/ip', '/bin/uname', '/bin/cat', '/bin/crontab', '/hostname', '/iptables', '/netstat', '/pwd', '/route') and not (endsWithAny(parent_process_path, '/node') and containAny(command_line, 'ip neigh show'))",
     "keywords": [],
     "keywords_regex": "",
     "conversion": "ok"
@@ -9647,16 +9647,16 @@
   },
   {
     "id": "1da8ce0b-855d-4004-8860-7d64d42063b1",
-    "title": "Apache Segmentation Fault",
+    "title": "Apache Worker Child Segmentation Fault",
     "platform": "web",
     "level": "high",
     "status": "test",
     "path": "rules/web/product/web_apache_segfault.yml",
-    "expression": "containAny(command_line, 'exit signal Segmentation Fault')",
+    "expression": "containAny(command_line, 'exit signal Segmentation fault')",
     "keywords": [
-      "exit signal Segmentation Fault"
+      "exit signal Segmentation fault"
     ],
-    "keywords_regex": "(?i)(exit signal Segmentation Fault)",
+    "keywords_regex": "(?i)(exit signal Segmentation fault)",
     "conversion": "ok"
   },
   {
@@ -9949,7 +9949,7 @@
     "level": "high",
     "status": "test",
     "path": "rules/web/proxy/proxy_malware_devil_bait_c2_communication.yml",
-    "expression": "(equalsAny(cs_method, 'GET') and containAll(cs_uri, '/cross.php?op=', '&dt=', '&uid='))",
+    "expression": "(equalsAny(cs_method, 'GET') and containAll(cs_uri, '/cross.php\\\\?op=', '&dt=', '&uid='))",
     "keywords": [],
     "keywords_regex": "",
     "conversion": "ok"
@@ -10369,7 +10369,7 @@
     "level": "critical",
     "status": "test",
     "path": "rules/web/webserver/web_cve_2010_5278_exploitation_attempt.yml",
-    "expression": "containAny(cs_uri_query, '/manager/controllers/default/resource/tvs.php?class_key=../../../../../../../../../../windows/win.ini%00')",
+    "expression": "containAny(cs_uri_query, '/manager/controllers/default/resource/tvs.php\\\\?class_key=../../../../../../../../../../windows/win.ini%00')",
     "keywords": [],
     "keywords_regex": "",
     "conversion": "ok"
@@ -10381,7 +10381,7 @@
     "level": "high",
     "status": "test",
     "path": "rules/web/webserver/web_cve_2014_6287_hfs_rce.yml",
-    "expression": "(containAny(cs_uri_query, '?search=%00{.') and containAny(cs_uri_query, 'save|', 'powershell', 'cmd.exe', 'cmd /c', 'cmd /r', 'cmd /k', 'cscript', 'wscript', 'python', 'C:\\\\Users\\\\Public\\\\', '%comspec%'))",
+    "expression": "(containAny(cs_uri_query, '\\\\?search=%00{.') and containAny(cs_uri_query, 'save|', 'powershell', 'cmd.exe', 'cmd /c', 'cmd /r', 'cmd /k', 'cscript', 'wscript', 'python', 'C:\\\\Users\\\\Public\\\\', '%comspec%'))",
     "keywords": [],
     "keywords_regex": "",
     "conversion": "ok"
@@ -10417,7 +10417,7 @@
     "level": "critical",
     "status": "test",
     "path": "rules/web/webserver/web_cve_2019_11510_pulsesecure_exploit.yml",
-    "expression": "regexAny(cs_uri_query, '^.*./dana/html5acc/guacamole/.*$')",
+    "expression": "containAny(cs_uri_query, '\\\\?/dana/html5acc/guacamole/')",
     "keywords": [],
     "keywords_regex": "",
     "conversion": "ok"
@@ -10501,7 +10501,7 @@
     "level": "high",
     "status": "test",
     "path": "rules/web/webserver/web_cve_2020_28188_terramaster_rce_exploit.yml",
-    "expression": "(equalsAny(cs_method, 'GET') and containAll(cs_uri_query, '/include/makecvs.php', '?Event=')) and containAny(cs_uri_query, 'curl', 'wget', '.py', '.sh', 'chmod', '_GET')",
+    "expression": "(equalsAny(cs_method, 'GET') and containAll(cs_uri_query, '/include/makecvs.php', '\\\\?Event=')) and containAny(cs_uri_query, 'curl', 'wget', '.py', '.sh', 'chmod', '_GET')",
     "keywords": [],
     "keywords_regex": "",
     "conversion": "ok"
@@ -10537,7 +10537,7 @@
     "level": "critical",
     "status": "test",
     "path": "rules/web/webserver/web_cve_2020_8193_8195_citrix_exploit.yml",
-    "expression": "(containAny(cs_uri_query, '/rapi/filedownload?filter=path:%2F') or containAll(cs_uri_query, '/pcidss/report', 'type=all_signatures', 'sig_name=_default_signature_'))",
+    "expression": "(containAny(cs_uri_query, '/rapi/filedownload\\\\?filter=path:%2F') or containAll(cs_uri_query, '/pcidss/report', 'type=all_signatures', 'sig_name=_default_signature_'))",
     "keywords": [],
     "keywords_regex": "",
     "conversion": "ok"
@@ -10597,7 +10597,7 @@
     "level": "high",
     "status": "test",
     "path": "rules/web/webserver/web_cve_2021_22005_vmware_file_upload.yml",
-    "expression": "(equalsAny(cs_method, 'POST') and containAny(cs_uri_query, '/analytics/telemetry/ph/api/hyper/send?'))",
+    "expression": "(equalsAny(cs_method, 'POST') and containAny(cs_uri_query, '/analytics/telemetry/ph/api/hyper/send\\\\?'))",
     "keywords": [],
     "keywords_regex": "",
     "conversion": "ok"
@@ -10621,7 +10621,7 @@
     "level": "high",
     "status": "stable",
     "path": "rules/web/webserver/web_cve_2021_22893_pulse_secure_rce_exploit.yml",
-    "expression": "(containAny(cs_uri_query, '/dana-na/auth/', '/dana-ws/', '/dana-cached/') and containAny(cs_uri_query, '?id=', '?token=', 'Secid_canceltoken.cgi', 'CGI::param', 'meeting', 'smb', 'namedusers', 'metric'))",
+    "expression": "(containAny(cs_uri_query, '/dana-na/auth/', '/dana-ws/', '/dana-cached/') and containAny(cs_uri_query, '\\\\?id=', '\\\\?token=', 'Secid_canceltoken.cgi', 'CGI::param', 'meeting', 'smb', 'namedusers', 'metric'))",
     "keywords": [],
     "keywords_regex": "",
     "conversion": "ok"
@@ -10647,7 +10647,7 @@
     "level": "high",
     "status": "test",
     "path": "rules/web/webserver/web_cve_2021_26814_wzuh_rce.yml",
-    "expression": "containAny(cs_uri_query, '/manager/files?path=etc/lists/../../../../..')",
+    "expression": "containAny(cs_uri_query, '/manager/files\\\\?path=etc/lists/../../../../..')",
     "keywords": [],
     "keywords_regex": "",
     "conversion": "ok"
@@ -10671,7 +10671,7 @@
     "level": "medium",
     "status": "test",
     "path": "rules/web/webserver/web_cve_2021_27905_apache_solr_exploit.yml",
-    "expression": "((containAll(cs_uri_query, '/solr/', '/debug/dump?', 'param=ContentStream') and equalsAny(sc_status, 200)) or (equalsAny(cs_method, 'GET') and containAll(cs_uri_query, '/solr/', 'command=fetchindex', 'masterUrl=') and equalsAny(sc_status, 200)))",
+    "expression": "((containAll(cs_uri_query, '/solr/', '/debug/dump\\\\?', 'param=ContentStream') and equalsAny(sc_status, 200)) or (equalsAny(cs_method, 'GET') and containAll(cs_uri_query, '/solr/', 'command=fetchindex', 'masterUrl=') and equalsAny(sc_status, 200)))",
     "keywords": [],
     "keywords_regex": "",
     "conversion": "ok"
@@ -10817,7 +10817,7 @@
     "level": "high",
     "status": "test",
     "path": "rules/web/webserver/web_cve_2022_21587_oracle_ebs.yml",
-    "expression": "(equalsAny(cs_method, 'POST') and containAny(cs_uri_query, '/OA_HTML/BneViewerXMLService?bne:uueupload=TRUE', '/OA_HTML/BneUploaderService?bne:uueupload=TRUE', '/OA_HTML/BneDownloadService?bne:uueupload=TRUE', '/OA_HTML/BneOfflineLOVService?bne:uueupload=TRUE'))",
+    "expression": "(equalsAny(cs_method, 'POST') and containAny(cs_uri_query, '/OA_HTML/BneViewerXMLService\\\\?bne:uueupload=TRUE', '/OA_HTML/BneUploaderService\\\\?bne:uueupload=TRUE', '/OA_HTML/BneDownloadService\\\\?bne:uueupload=TRUE', '/OA_HTML/BneOfflineLOVService\\\\?bne:uueupload=TRUE'))",
     "keywords": [],
     "keywords_regex": "",
     "conversion": "ok"
@@ -10865,7 +10865,7 @@
     "level": "high",
     "status": "test",
     "path": "rules/web/webserver/web_cve_2022_33891_spark_shell_command_injection.yml",
-    "expression": "containAny(cs_uri_query, '?doAs=`')",
+    "expression": "containAny(cs_uri_query, '\\\\?doAs=`')",
     "keywords": [],
     "keywords_regex": "",
     "conversion": "ok"
@@ -11029,6 +11029,18 @@
     "conversion": "ok"
   },
   {
+    "id": "b06a77af-8470-40ab-b661-1bab468beadf",
+    "title": "PHP Memory Corruption Log - Potential PHP2Shell Indicators",
+    "platform": "web",
+    "level": "high",
+    "status": "experimental",
+    "path": "rules/web/webserver/web_error_php_exploit_php2shell_indicators.yml",
+    "expression": "(equalsAll(command_line, 'PHP Fatal error', 'Allowed memory size of', 'bytes exhausted', 'rfc1867.c') or equalsAll(command_line, 'PHP Fatal error', 'Allowed memory size of', 'bytes exhausted', 'in Unknown on line') or equalsAll(command_line, 'PHP Warning', 'open(', '/ndary=', 'session_start()', 'failed'))",
+    "keywords": [],
+    "keywords_regex": "",
+    "conversion": "ok"
+  },
+  {
     "id": "67bce556-312f-4c81-9162-c3c9ff2599b2",
     "title": "Exchange Exploitation Used by HAFNIUM",
     "platform": "web",
@@ -11047,7 +11059,7 @@
     "level": "high",
     "status": "test",
     "path": "rules/web/webserver/web_exchange_proxyshell.yml",
-    "expression": "(equalsAny(sc_status, 401) and containAny(cs_uri_query, '/autodiscover.json') and containAny(cs_uri_query, '/powershell', '/mapi/nspi', '/EWS', 'X-Rps-CAT')) or (equalsAny(sc_status, 401) and containAny(cs_uri_query, 'autodiscover.json?@', 'autodiscover.json%3f@', '%3f@foo.com', 'Email=autodiscover/autodiscover.json', 'json?@foo.com'))",
+    "expression": "(equalsAny(sc_status, 401) and containAny(cs_uri_query, '/autodiscover.json') and containAny(cs_uri_query, '/powershell', '/mapi/nspi', '/EWS', 'X-Rps-CAT')) or (equalsAny(sc_status, 401) and containAny(cs_uri_query, 'autodiscover.json\\\\?@', 'autodiscover.json%3f@', '%3f@foo.com', 'Email=autodiscover/autodiscover.json', 'json\\\\?@foo.com'))",
     "keywords": [],
     "keywords_regex": "",
     "conversion": "ok"
@@ -11184,7 +11196,7 @@
     "level": "high",
     "status": "experimental",
     "path": "rules/web/webserver/web_invanti_epmm_cve_2025_4427_and_cve_2025_4428.yml",
-    "expression": "(containAny(cs_uri_stem, '/mifs/rs/api/v2/featureusage') and containAny(cs_uri_query, 'format=')) and ((containAll(cs_uri_query, 'java.lang.Runtime', '.getMethod', 'getRuntime', '.exec(') or containAll(cs_uri_query, 'java%2elang%2eRuntime', '%2egetMethod', '%2eexec%28') or containAny(cs_uri_query, '%6a%61%76%61%2e%6c%61%6e%67%2e%52%75%6e%74%69%6d%65%65%28%29', '%67%65%74%52%75%6e%74%69%6d%65', '%2e%65%78%65%63%28')) or containAny(cs_uri_query, '{7*7}', '%7B7*7%7D', '%7b7%2a7%7d'))",
+    "expression": "(containAny(cs_uri_stem, '/mifs/rs/api/v2/featureusage') and containAny(cs_uri_query, 'format=')) and ((containAll(cs_uri_query, 'java.lang.Runtime', '.getMethod', 'getRuntime', '.exec(') or containAll(cs_uri_query, 'java%2elang%2eRuntime', '%2egetMethod', '%2eexec%28') or containAny(cs_uri_query, '%6a%61%76%61%2e%6c%61%6e%67%2e%52%75%6e%74%69%6d%65%65%28%29', '%67%65%74%52%75%6e%74%69%6d%65', '%2e%65%78%65%63%28')) or containAny(cs_uri_query, '{7\\\\*7}', '%7B7\\\\*7%7D', '%7b7%2a7%7d'))",
     "keywords": [],
     "keywords_regex": "",
     "conversion": "ok"
@@ -11256,7 +11268,7 @@
     "level": "high",
     "status": "test",
     "path": "rules/web/webserver/web_unc2546_dewmode_php_webshell.yml",
-    "expression": "(containAll(cs_uri_query, '?dwn=', '&fn=', '.html?') or containAll(cs_uri_query, '&dwn=', '?fn=', '.html?'))",
+    "expression": "(containAll(cs_uri_query, '\\\\?dwn=', '&fn=', '.html\\\\?') or containAll(cs_uri_query, '&dwn=', '\\\\?fn=', '.html\\\\?'))",
     "keywords": [],
     "keywords_regex": "",
     "conversion": "ok"
@@ -12124,7 +12136,7 @@
     "level": "medium",
     "status": "experimental",
     "path": "rules/windows/appxdeployment-server/win_appxdeployment_server_full_trust_package_installation.yml",
-    "expression": "(equalsAny(event_id, 400) and equalsAny(has_full_trust, true)) and not (startsWithAny(package_source_uri, 'file:///C:/Program%20Files/', 'file:///C:/Program%20Files%20(x86)/') or (startsWithAny(package_source_uri, 'https://go.microsoft.com/fwlink/?linkid') or containAny(package_source_uri, '.cdn.microsoft.com', '.cdn.office.net/')) or startsWithAny(calling_process, 'sysprep.exe', 'svchost.exe,AppReadiness')) and not (startsWithAny(package_source_uri, 'x-windowsupdate://') or startsWithAny(package_full_name, 'MicrosoftWindows.Client.') or (startsWithAny(package_full_name, 'Microsoft.OneDrive') and startsWithAny(package_source_uri, 'file:///C:/Users/') and containAny(package_source_uri, '/AppData/Local/Microsoft/OneDrive/')))",
+    "expression": "(equalsAny(event_id, 400) and equalsAny(has_full_trust, true)) and not (startsWithAny(package_source_uri, 'file:///C:/Program%20Files/', 'file:///C:/Program%20Files%20(x86)/') or (startsWithAny(package_source_uri, 'https://go.microsoft.com/fwlink/\\\\?linkid') or containAny(package_source_uri, '.cdn.microsoft.com', '.cdn.office.net/')) or startsWithAny(calling_process, 'sysprep.exe', 'svchost.exe,AppReadiness')) and not (startsWithAny(package_source_uri, 'x-windowsupdate://') or startsWithAny(package_full_name, 'MicrosoftWindows.Client.') or (startsWithAny(package_full_name, 'Microsoft.OneDrive') and startsWithAny(package_source_uri, 'file:///C:/Users/') and containAny(package_source_uri, '/AppData/Local/Microsoft/OneDrive/')))",
     "keywords": [],
     "keywords_regex": "",
     "conversion": "ok"
@@ -23053,7 +23065,7 @@
     "level": "high",
     "status": "test",
     "path": "rules/windows/process_creation/proc_creation_win_exploit_cve_2026_33829.yml",
-    "expression": "(endsWithAny(process_path, '\\\\SnippingTool.exe') and containAny(command_line, 'ms-screensketch:edit?&filePath=\\\\\\\\\\\\\\\\', 'ms-screensketch:edit?&filePath=%%5C', 'ms-screensketch:edit?&filePath=%5C', 'ms-screensketch:edit?&filePath=http'))",
+    "expression": "(endsWithAny(process_path, '\\\\SnippingTool.exe') and containAny(command_line, 'ms-screensketch:edit\\\\?&filePath=\\\\\\\\\\\\\\\\', 'ms-screensketch:edit\\\\?&filePath=%%5C', 'ms-screensketch:edit\\\\?&filePath=%5C', 'ms-screensketch:edit\\\\?&filePath=http'))",
     "keywords": [],
     "keywords_regex": "",
     "conversion": "ok"
@@ -24817,7 +24829,7 @@
     "level": "medium",
     "status": "test",
     "path": "rules/windows/process_creation/proc_creation_win_icacls_deny.yml",
-    "expression": "((equalsAny(original_file_name, 'iCACLS.EXE') or endsWithAny(process_path, '\\\\icacls.exe')) and containAll(command_line, '/deny', '*S-1-1-0:'))",
+    "expression": "((equalsAny(original_file_name, 'iCACLS.EXE') or endsWithAny(process_path, '\\\\icacls.exe')) and containAll(command_line, '/deny', '\\\\*S-1-1-0:'))",
     "keywords": [],
     "keywords_regex": "",
     "conversion": "ok"
@@ -29902,12 +29914,12 @@
   },
   {
     "id": "b37998de-a70b-4f33-b219-ec36bf433dc0",
-    "title": "PUA - PingCastle Execution From Potentially Suspicious Parent",
+    "title": "PUA - PingCastle Execution From Suspicious Parent",
     "platform": "windows",
     "level": "high",
     "status": "test",
     "path": "rules/windows/process_creation/proc_creation_win_pua_pingcastle_script_parent.yml",
-    "expression": "(containAny(parent_command_line, '.bat', '.chm', '.cmd', '.hta', '.htm', '.html', '.js', '.lnk', '.ps1', '.vbe', '.vbs', '.wsf') or containAny(parent_command_line, ':\\\\Perflogs\\\\', ':\\\\Temp\\\\', ':\\\\Users\\\\Public\\\\', ':\\\\Windows\\\\Temp\\\\', '\\\\AppData\\\\Local\\\\Temp', '\\\\AppData\\\\Roaming\\\\', '\\\\Temporary Internet') or (containAll(parent_command_line, ':\\\\Users\\\\', '\\\\Favorites\\\\') or containAll(parent_command_line, ':\\\\Users\\\\', '\\\\Favourites\\\\') or containAll(parent_command_line, ':\\\\Users\\\\', '\\\\Contacts\\\\'))) and containAny(parent_command_line, '.bat', '.chm', '.cmd', '.hta', '.htm', '.html', '.js', '.lnk', '.ps1', '.vbe', '.vbs', '.wsf') and (endsWithAny(process_path, '\\\\PingCastle.exe') or equalsAny(original_file_name, 'PingCastle.exe') or equalsAny(product, 'Ping Castle') or containAny(command_line, '--scanner aclcheck', '--scanner antivirus', '--scanner computerversion', '--scanner foreignusers', '--scanner laps_bitlocker', '--scanner localadmin', '--scanner nullsession', '--scanner nullsession-trust', '--scanner oxidbindings', '--scanner remote', '--scanner share', '--scanner smb', '--scanner smb3querynetwork', '--scanner spooler', '--scanner startup', '--scanner zerologon') or containAny(command_line, '--no-enum-limit') or containAll(command_line, '--healthcheck', '--level Full') or containAll(command_line, '--healthcheck', '--server '))",
+    "expression": "(containAny(parent_command_line, '.bat', '.chm', '.cmd', '.hta', '.htm', '.html', '.js', '.lnk', '.ps1', '.vbe', '.vbs', '.wsf') and containAny(parent_command_line, ':\\\\Perflogs\\\\', ':\\\\Temp\\\\', ':\\\\Users\\\\Public\\\\', ':\\\\Windows\\\\Temp\\\\', '\\\\AppData\\\\Local\\\\Temp', '\\\\AppData\\\\Roaming\\\\', '\\\\Contacts\\\\', '\\\\Favorites\\\\', '\\\\Favourites\\\\', '\\\\Music\\\\', '\\\\Temporary Internet', '\\\\Videos\\\\') and (endsWithAny(process_path, '\\\\PingCastle.exe') or equalsAny(original_file_name, 'PingCastle.exe') or equalsAny(product, 'Ping Castle') or containAny(command_line, '--no-enum-limit', '--scanner aclcheck', '--scanner antivirus', '--scanner computerversion', '--scanner foreignusers', '--scanner laps_bitlocker', '--scanner localadmin', '--scanner nullsession', '--scanner oxidbindings', '--scanner remote', '--scanner share', '--scanner smb', '--scanner smb3querynetwork', '--scanner spooler', '--scanner startup', '--scanner zerologon') or containAll(command_line, '--healthcheck', '--level Full') or containAll(command_line, '--healthcheck', '--server ')))",
     "keywords": [],
     "keywords_regex": "",
     "conversion": "ok"
@@ -33159,7 +33171,7 @@
     "level": "medium",
     "status": "test",
     "path": "rules/windows/process_creation/proc_creation_win_susp_browser_launch_from_document_reader_process.yml",
-    "expression": "(containAny(parent_process_path, 'Acrobat Reader', 'Microsoft Office', 'PDF Reader') and endsWithAny(process_path, '\\\\brave.exe', '\\\\chrome.exe', '\\\\firefox.exe', '\\\\msedge.exe', '\\\\opera.exe', '\\\\maxthon.exe', '\\\\seamonkey.exe', '\\\\vivaldi.exe') and containAny(command_line, 'http')) and not containAny(command_line, 'https://go.microsoft.com/fwlink/') and not containAny(command_line, 'http://ad.foxitsoftware.com/adlog.php?', 'https://globe-map.foxitservice.com/go.php?do=redirect')",
+    "expression": "(containAny(parent_process_path, 'Acrobat Reader', 'Microsoft Office', 'PDF Reader') and endsWithAny(process_path, '\\\\brave.exe', '\\\\chrome.exe', '\\\\firefox.exe', '\\\\msedge.exe', '\\\\opera.exe', '\\\\maxthon.exe', '\\\\seamonkey.exe', '\\\\vivaldi.exe') and containAny(command_line, 'http')) and not containAny(command_line, 'https://go.microsoft.com/fwlink/') and not containAny(command_line, 'http://ad.foxitsoftware.com/adlog.php\\\\?', 'https://globe-map.foxitservice.com/go.php\\\\?do=redirect')",
     "keywords": [],
     "keywords_regex": "",
     "conversion": "ok"
@@ -33855,7 +33867,7 @@
     "level": "medium",
     "status": "test",
     "path": "rules/windows/process_creation/proc_creation_win_susp_ms_appinstaller_download.yml",
-    "expression": "containAll(command_line, 'ms-appinstaller://?source=', 'http')",
+    "expression": "containAll(command_line, 'ms-appinstaller://\\\\?source=', 'http')",
     "keywords": [],
     "keywords_regex": "",
     "conversion": "ok"
@@ -34456,6 +34468,54 @@
     "status": "test",
     "path": "rules/windows/process_creation/proc_creation_win_susp_web_request_cmd_and_cmdlets.yml",
     "expression": "containAny(command_line, '[System.Net.WebRequest]::create', 'curl ', 'Invoke-RestMethod', 'Invoke-WebRequest', ' irm ', 'iwr ', 'Resume-BitsTransfer', 'Start-BitsTransfer', 'wget ', 'WinHttp.WinHttpRequest')",
+    "keywords": [],
+    "keywords_regex": "",
+    "conversion": "ok"
+  },
+  {
+    "id": "8202070f-edeb-4d31-a010-a26c72ac5600",
+    "title": "Suspicious Process By Web Server Process",
+    "platform": "windows",
+    "level": "high",
+    "status": "test",
+    "path": "rules/windows/process_creation/proc_creation_win_susp_webserver_child_process.yml",
+    "expression": "(endsWithAny(parent_process_path, '\\\\ArcSOC.exe', '\\\\apache.exe', '\\\\apache2.exe', '\\\\caddy.exe', '\\\\frankenphp.exe', '\\\\httpd.exe', '\\\\iisexpress.exe', '\\\\lighttpd.exe', '\\\\nginx.exe', '\\\\php-cgi.exe', '\\\\php-fpm.exe', '\\\\php-win.exe', '\\\\php.exe', '\\\\phpdbg.exe', '\\\\roadrunner.exe', '\\\\tomcat.exe', '\\\\tomcat10.exe', '\\\\tomcat9.exe', '\\\\UMWorkerProcess.exe', '\\\\unit.exe', '\\\\w3wp.exe', '\\\\ws_tomcatservice.exe') or (endsWithAny(parent_process_path, '\\\\java.exe', '\\\\javaw.exe') and containAny(parent_process_path, '-tomcat-', '\\\\tomcat')) or (endsWithAny(parent_process_path, '\\\\java.exe', '\\\\javaw.exe') and containAny(parent_command_line, 'CATALINA_HOME', 'catalina.home', 'catalina.jar'))) and endsWithAny(process_path, '\\\\arp.exe', '\\\\at.exe', '\\\\bash.exe', '\\\\bitsadmin.exe', '\\\\certutil.exe', '\\\\cmd.exe', '\\\\cscript.exe', '\\\\dsget.exe', '\\\\hostname.exe', '\\\\nbtstat.exe', '\\\\net.exe', '\\\\net1.exe', '\\\\netdom.exe', '\\\\netsh.exe', '\\\\nltest.exe', '\\\\ntdsutil.exe', '\\\\powershell_ise.exe', '\\\\powershell.exe', '\\\\pwsh.exe', '\\\\qprocess.exe', '\\\\query.exe', '\\\\qwinsta.exe', '\\\\reg.exe', '\\\\rundll32.exe', '\\\\sc.exe', '\\\\sh.exe', '\\\\wmic.exe', '\\\\wscript.exe', '\\\\wusa.exe') and not ((endsWithAny(parent_process_path, '\\\\java.exe') and endsWithAny(command_line, 'Windows\\\\system32\\\\cmd.exe /c C:\\\\ManageEngine\\\\ADManager \"Plus\\\\ES\\\\bin\\\\elasticsearch.bat -Enode.name=RMP-NODE1 -pelasticsearch-pid.txt')) or (endsWithAny(parent_process_path, '\\\\java.exe') and containAll(command_line, 'sc query', 'ADManager Plus')))",
+    "keywords": [],
+    "keywords_regex": "",
+    "conversion": "ok"
+  },
+  {
+    "id": "4ebc877f-4612-45cb-b3a5-8e3834db36c9",
+    "title": "Suspicious Web Server Child Process Hacking Activity",
+    "platform": "windows",
+    "level": "high",
+    "status": "test",
+    "path": "rules/windows/process_creation/proc_creation_win_susp_webserver_child_process_hacking.yml",
+    "expression": "(endsWithAny(parent_process_path, '\\\\ArcSOC.exe', '\\\\apache.exe', '\\\\apache2.exe', '\\\\caddy.exe', '\\\\frankenphp.exe', '\\\\httpd.exe', '\\\\iisexpress.exe', '\\\\lighttpd.exe', '\\\\nginx.exe', '\\\\php-cgi.exe', '\\\\php-fpm.exe', '\\\\php-win.exe', '\\\\php.exe', '\\\\phpdbg.exe', '\\\\roadrunner.exe', '\\\\tomcat.exe', '\\\\tomcat10.exe', '\\\\tomcat9.exe', '\\\\unit.exe', '\\\\w3wp.exe', '\\\\ws_tomcatservice.exe') or (endsWithAny(parent_process_path, '\\\\java.exe', '\\\\javaw.exe') and containAny(parent_process_path, '-tomcat-', '\\\\tomcat')) or (endsWithAny(parent_process_path, '\\\\java.exe', '\\\\javaw.exe') and containAny(command_line, 'catalina.jar', 'CATALINA_HOME'))) and (containAll(command_line, 'rundll32', 'comsvcs') or containAll(command_line, ' -hp', ' a ', ' -m') or containAll(command_line, 'net', ' user ', ' /add') or containAll(command_line, 'net', ' localgroup ', ' administrators ', '/add') or endsWithAny(process_path, '\\\\ntdsutil.exe', '\\\\ldifde.exe', '\\\\adfind.exe', '\\\\procdump.exe', '\\\\Nanodump.exe', '\\\\vssadmin.exe', '\\\\fsutil.exe') or containAny(command_line, ' -decode ', ' -NoP ', ' -W Hidden ', ' /decode ', ' /ticket:', ' sekurlsa', '.dmp full', '.downloadfile(', '.downloadstring(', 'FromBase64String', 'process call create', 'reg save ', 'whoami /priv'))",
+    "keywords": [],
+    "keywords_regex": "",
+    "conversion": "ok"
+  },
+  {
+    "id": "bed2a484-9348-4143-8a8a-b801c979301c",
+    "title": "Suspicious Web Server Child Process Reconnaissance Activity",
+    "platform": "windows",
+    "level": "high",
+    "status": "test",
+    "path": "rules/windows/process_creation/proc_creation_win_susp_webserver_child_process_recon.yml",
+    "expression": "(endsWithAny(parent_process_path, '\\\\ArcSOC.exe', '\\\\apache.exe', '\\\\apache2.exe', '\\\\caddy.exe', '\\\\frankenphp.exe', '\\\\httpd.exe', '\\\\iisexpress.exe', '\\\\lighttpd.exe', '\\\\nginx.exe', '\\\\php-cgi.exe', '\\\\php-fpm.exe', '\\\\php-win.exe', '\\\\php.exe', '\\\\phpdbg.exe', '\\\\roadrunner.exe', '\\\\tomcat.exe', '\\\\tomcat10.exe', '\\\\tomcat9.exe', '\\\\unit.exe', '\\\\w3wp.exe', '\\\\ws_tomcatservice.exe') or (endsWithAny(parent_process_path, '\\\\java.exe', '\\\\javaw.exe') and containAny(parent_process_path, '-tomcat-', '\\\\tomcat')) or (endsWithAny(parent_process_path, '\\\\java.exe', '\\\\javaw.exe') and containAny(command_line, 'catalina.jar', 'CATALINA_HOME'))) and ((equalsAny(original_file_name, 'net.exe', 'net1.exe') and containAny(command_line, ' user ', ' use ', ' group ')) or (equalsAny(original_file_name, 'ping.exe') and containAny(command_line, ' -n ')) or containAny(command_line, '&cd&echo', 'cd /d ') or (equalsAny(original_file_name, 'wmic.exe') and containAny(command_line, ' /node:')) or (endsWithAny(process_path, '\\\\cmd.exe', '\\\\powershell.exe', '\\\\pwsh.exe') and containAny(command_line, ' -enc ', ' -EncodedCommand ', ' -w hidden ', ' -windowstyle hidden', '.WebClient).Download')) or (endsWithAny(process_path, '\\\\dsquery.exe', '\\\\find.exe', '\\\\findstr.exe', '\\\\ipconfig.exe', '\\\\netstat.exe', '\\\\nslookup.exe', '\\\\pathping.exe', '\\\\quser.exe', '\\\\schtasks.exe', '\\\\systeminfo.exe', '\\\\tasklist.exe', '\\\\tracert.exe', '\\\\wevtutil.exe', '\\\\whoami.exe') or equalsAny(original_file_name, 'dsquery.exe', 'find.exe', 'findstr.exe', 'ipconfig.exe', 'netstat.exe', 'nslookup.exe', 'pathping.exe', 'quser.exe', 'schtasks.exe', 'sysinfo.exe', 'tasklist.exe', 'tracert.exe', 'VSSADMIN.EXE', 'wevtutil.exe', 'whoami.exe')) or containAny(command_line, ' Test-NetConnection ', 'dir \\\\'))",
+    "keywords": [],
+    "keywords_regex": "",
+    "conversion": "ok"
+  },
+  {
+    "id": "f64e5c19-879c-4bae-b471-6d84c8339677",
+    "title": "Suspicious Web Server Child Process Scripting Utility Enumeration",
+    "platform": "windows",
+    "level": "high",
+    "status": "test",
+    "path": "rules/windows/process_creation/proc_creation_win_susp_webserver_child_process_scripting_enum.yml",
+    "expression": "(endsWithAny(parent_process_path, '\\\\ArcSOC.exe', '\\\\apache.exe', '\\\\apache2.exe', '\\\\caddy.exe', '\\\\frankenphp.exe', '\\\\httpd.exe', '\\\\iisexpress.exe', '\\\\lighttpd.exe', '\\\\nginx.exe', '\\\\php-cgi.exe', '\\\\php-fpm.exe', '\\\\php-win.exe', '\\\\php.exe', '\\\\phpdbg.exe', '\\\\roadrunner.exe', '\\\\tomcat.exe', '\\\\tomcat10.exe', '\\\\tomcat9.exe', '\\\\unit.exe', '\\\\w3wp.exe', '\\\\ws_tomcatservice.exe') or (endsWithAny(parent_process_path, '\\\\java.exe', '\\\\javaw.exe') and containAny(parent_process_path, '-tomcat-', '\\\\tomcat')) or (endsWithAny(parent_process_path, '\\\\java.exe', '\\\\javaw.exe') and containAny(command_line, 'CATALINA_HOME', 'catalina.jar'))) and containAny(command_line, 'perl --help', 'perl -h', 'python --help', 'python -h', 'python3 --help', 'python3 -h', 'wget --help')",
     "keywords": [],
     "keywords_regex": "",
     "conversion": "ok"
@@ -35716,54 +35776,6 @@
     "status": "test",
     "path": "rules/windows/process_creation/proc_creation_win_webshell_chopper.yml",
     "expression": "((endsWithAny(process_path, '\\\\w3wp.exe') or endsWithAny(parent_process_path, '\\\\w3wp.exe')) and containAny(command_line, '&ipconfig&echo', '&quser&echo', '&whoami&echo', '&c:&echo', '&cd&echo', '&dir&echo', '&echo [E]', '&echo [S]'))",
-    "keywords": [],
-    "keywords_regex": "",
-    "conversion": "ok"
-  },
-  {
-    "id": "4ebc877f-4612-45cb-b3a5-8e3834db36c9",
-    "title": "Webshell Hacking Activity Patterns",
-    "platform": "windows",
-    "level": "high",
-    "status": "test",
-    "path": "rules/windows/process_creation/proc_creation_win_webshell_hacking.yml",
-    "expression": "(endsWithAny(parent_process_path, '\\\\caddy.exe', '\\\\httpd.exe', '\\\\nginx.exe', '\\\\php-cgi.exe', '\\\\w3wp.exe', '\\\\ws_tomcatservice.exe') or (endsWithAny(parent_process_path, '\\\\java.exe', '\\\\javaw.exe') and containAny(parent_process_path, '-tomcat-', '\\\\tomcat')) or (endsWithAny(parent_process_path, '\\\\java.exe', '\\\\javaw.exe') and containAny(command_line, 'catalina.jar', 'CATALINA_HOME'))) and (containAll(command_line, 'rundll32', 'comsvcs') or containAll(command_line, ' -hp', ' a ', ' -m') or containAll(command_line, 'net', ' user ', ' /add') or containAll(command_line, 'net', ' localgroup ', ' administrators ', '/add') or endsWithAny(process_path, '\\\\ntdsutil.exe', '\\\\ldifde.exe', '\\\\adfind.exe', '\\\\procdump.exe', '\\\\Nanodump.exe', '\\\\vssadmin.exe', '\\\\fsutil.exe') or containAny(command_line, ' -decode ', ' -NoP ', ' -W Hidden ', ' /decode ', ' /ticket:', ' sekurlsa', '.dmp full', '.downloadfile(', '.downloadstring(', 'FromBase64String', 'process call create', 'reg save ', 'whoami /priv'))",
-    "keywords": [],
-    "keywords_regex": "",
-    "conversion": "ok"
-  },
-  {
-    "id": "bed2a484-9348-4143-8a8a-b801c979301c",
-    "title": "Webshell Detection With Command Line Keywords",
-    "platform": "windows",
-    "level": "high",
-    "status": "test",
-    "path": "rules/windows/process_creation/proc_creation_win_webshell_recon_commands_and_processes.yml",
-    "expression": "(endsWithAny(parent_process_path, '\\\\w3wp.exe', '\\\\php-cgi.exe', '\\\\nginx.exe', '\\\\httpd.exe', '\\\\caddy.exe', '\\\\ws_tomcatservice.exe') or (endsWithAny(parent_process_path, '\\\\java.exe', '\\\\javaw.exe') and containAny(parent_process_path, '-tomcat-', '\\\\tomcat')) or (endsWithAny(parent_process_path, '\\\\java.exe', '\\\\javaw.exe') and containAny(command_line, 'catalina.jar', 'CATALINA_HOME'))) and ((equalsAny(original_file_name, 'net.exe', 'net1.exe') and containAny(command_line, ' user ', ' use ', ' group ')) or (equalsAny(original_file_name, 'ping.exe') and containAny(command_line, ' -n ')) or containAny(command_line, '&cd&echo', 'cd /d ') or (equalsAny(original_file_name, 'wmic.exe') and containAny(command_line, ' /node:')) or (endsWithAny(process_path, '\\\\cmd.exe', '\\\\powershell.exe', '\\\\pwsh.exe') and containAny(command_line, ' -enc ', ' -EncodedCommand ', ' -w hidden ', ' -windowstyle hidden', '.WebClient).Download')) or (endsWithAny(process_path, '\\\\dsquery.exe', '\\\\find.exe', '\\\\findstr.exe', '\\\\ipconfig.exe', '\\\\netstat.exe', '\\\\nslookup.exe', '\\\\pathping.exe', '\\\\quser.exe', '\\\\schtasks.exe', '\\\\systeminfo.exe', '\\\\tasklist.exe', '\\\\tracert.exe', '\\\\wevtutil.exe', '\\\\whoami.exe') or equalsAny(original_file_name, 'dsquery.exe', 'find.exe', 'findstr.exe', 'ipconfig.exe', 'netstat.exe', 'nslookup.exe', 'pathping.exe', 'quser.exe', 'schtasks.exe', 'sysinfo.exe', 'tasklist.exe', 'tracert.exe', 'VSSADMIN.EXE', 'wevtutil.exe', 'whoami.exe')) or containAny(command_line, ' Test-NetConnection ', 'dir \\\\'))",
-    "keywords": [],
-    "keywords_regex": "",
-    "conversion": "ok"
-  },
-  {
-    "id": "8202070f-edeb-4d31-a010-a26c72ac5600",
-    "title": "Suspicious Process By Web Server Process",
-    "platform": "windows",
-    "level": "high",
-    "status": "test",
-    "path": "rules/windows/process_creation/proc_creation_win_webshell_susp_process_spawned_from_webserver.yml",
-    "expression": "(endsWithAny(parent_process_path, '\\\\caddy.exe', '\\\\httpd.exe', '\\\\nginx.exe', '\\\\php-cgi.exe', '\\\\php.exe', '\\\\tomcat.exe', '\\\\UMWorkerProcess.exe', '\\\\w3wp.exe', '\\\\ws_TomcatService.exe') or (endsWithAny(parent_process_path, '\\\\java.exe', '\\\\javaw.exe') and containAny(parent_process_path, '-tomcat-', '\\\\tomcat')) or (endsWithAny(parent_process_path, '\\\\java.exe', '\\\\javaw.exe') and containAny(parent_command_line, 'CATALINA_HOME', 'catalina.home', 'catalina.jar'))) and endsWithAny(process_path, '\\\\arp.exe', '\\\\at.exe', '\\\\bash.exe', '\\\\bitsadmin.exe', '\\\\certutil.exe', '\\\\cmd.exe', '\\\\cscript.exe', '\\\\dsget.exe', '\\\\hostname.exe', '\\\\nbtstat.exe', '\\\\net.exe', '\\\\net1.exe', '\\\\netdom.exe', '\\\\netsh.exe', '\\\\nltest.exe', '\\\\ntdsutil.exe', '\\\\powershell_ise.exe', '\\\\powershell.exe', '\\\\pwsh.exe', '\\\\qprocess.exe', '\\\\query.exe', '\\\\qwinsta.exe', '\\\\reg.exe', '\\\\rundll32.exe', '\\\\sc.exe', '\\\\sh.exe', '\\\\wmic.exe', '\\\\wscript.exe', '\\\\wusa.exe') and not ((endsWithAny(parent_process_path, '\\\\java.exe') and endsWithAny(command_line, 'Windows\\\\system32\\\\cmd.exe /c C:\\\\ManageEngine\\\\ADManager \"Plus\\\\ES\\\\bin\\\\elasticsearch.bat -Enode.name=RMP-NODE1 -pelasticsearch-pid.txt')) or (endsWithAny(parent_process_path, '\\\\java.exe') and containAll(command_line, 'sc query', 'ADManager Plus')))",
-    "keywords": [],
-    "keywords_regex": "",
-    "conversion": "ok"
-  },
-  {
-    "id": "f64e5c19-879c-4bae-b471-6d84c8339677",
-    "title": "Webshell Tool Reconnaissance Activity",
-    "platform": "windows",
-    "level": "high",
-    "status": "test",
-    "path": "rules/windows/process_creation/proc_creation_win_webshell_tool_recon.yml",
-    "expression": "(endsWithAny(parent_process_path, '\\\\caddy.exe', '\\\\httpd.exe', '\\\\nginx.exe', '\\\\php-cgi.exe', '\\\\w3wp.exe', '\\\\ws_tomcatservice.exe') or (endsWithAny(parent_process_path, '\\\\java.exe', '\\\\javaw.exe') and containAny(parent_process_path, '-tomcat-', '\\\\tomcat')) or (endsWithAny(parent_process_path, '\\\\java.exe', '\\\\javaw.exe') and containAny(command_line, 'CATALINA_HOME', 'catalina.jar'))) and containAny(command_line, 'perl --help', 'perl -h', 'python --help', 'python -h', 'python3 --help', 'python3 -h', 'wget --help')",
     "keywords": [],
     "keywords_regex": "",
     "conversion": "ok"
@@ -37071,7 +37083,7 @@
     "level": "high",
     "status": "test",
     "path": "rules/windows/ps_module/posh_pm_hktl_evil_winrm_execution.yml",
-    "expression": "containAny(context_info, ':\\\\Windows\\\\System32\\\\wsmprovhost.exe', ':\\\\Windows\\\\SysWOW64\\\\wsmprovhost.exe') and (containAny(payload, 'value=\"(get-location).path', 'value=\"(get-item*).length', 'Invoke-Binary ', 'Donut-Loader -process_id*-donutfile', 'Bypass-4MSI', 'IEX ([System.Text.Encoding]::ASCII.GetString([System.Convert]::FromBase64String($a))).replace(\\'???\\',\\'\\')') or containAll(payload, '$servicios = Get-ItemProperty \"registry::HKLM\\\\System\\\\CurrentControlSet\\\\Services\\\\\"', 'Where-Object {$_.imagepath -notmatch \"system\" -and $_.imagepath -ne $null } | Select-Object pschildname,imagepath') or containAll(payload, '$a +=  \\\\\"$($_.FullName.Replace(\\'\\\\\\\\\\',\\'/\\'))/\\\\\"}else{  $a += \\\\\"$($_.FullName.Replace(\\'\\\\\\\\\\', \\'/\\'))\\\\\" }', '$a=@();$'))",
+    "expression": "containAny(context_info, ':\\\\Windows\\\\System32\\\\wsmprovhost.exe', ':\\\\Windows\\\\SysWOW64\\\\wsmprovhost.exe') and (containAny(payload, 'value=\"(get-location).path', 'value=\"(get-item*).length', 'Invoke-Binary ', 'Donut-Loader -process_id*-donutfile', 'Bypass-4MSI', 'IEX ([System.Text.Encoding]::ASCII.GetString([System.Convert]::FromBase64String($a))).replace(\\'\\\\?\\\\?\\\\?\\',\\'\\')') or containAll(payload, '$servicios = Get-ItemProperty \"registry::HKLM\\\\System\\\\CurrentControlSet\\\\Services\\\\\"', 'Where-Object {$_.imagepath -notmatch \"system\" -and $_.imagepath -ne $null } | Select-Object pschildname,imagepath') or containAll(payload, '$a +=  \\\\\"$($_.FullName.Replace(\\'\\\\\\\\\\',\\'/\\'))/\\\\\"}else{  $a += \\\\\"$($_.FullName.Replace(\\'\\\\\\\\\\', \\'/\\'))\\\\\" }', '$a=@();$'))",
     "keywords": [],
     "keywords_regex": "",
     "conversion": "ok"
@@ -41895,7 +41907,7 @@
     "level": "medium",
     "status": "test",
     "path": "rules/windows/registry_set/registry_set_persistence_event_viewer_events_asp.yml",
-    "expression": "containAny(registry_key, '\\\\Microsoft\\\\Windows NT\\\\CurrentVersion\\\\Event Viewer\\\\MicrosoftRedirectionProgram', '\\\\Microsoft\\\\Windows NT\\\\CurrentVersion\\\\Event Viewer\\\\MicrosoftRedirectionURL') and not ((endsWithAny(process_path, 'C:\\\\WINDOWS\\\\system32\\\\svchost.exe') and endsWithAny(registry_key, '\\\\Microsoft\\\\Windows NT\\\\CurrentVersion\\\\Event Viewer\\\\MicrosoftRedirectionProgram') and equalsAny(registry_value, '%%SystemRoot%%\\\\PCHealth\\\\HelpCtr\\\\Binaries\\\\HelpCtr.exe')) or (endsWithAny(process_path, 'C:\\\\WINDOWS\\\\system32\\\\svchost.exe') and endsWithAny(registry_key, '\\\\Microsoft\\\\Windows NT\\\\CurrentVersion\\\\Event Viewer\\\\MicrosoftRedirectionProgramCommandLineParameters') and equalsAny(registry_value, '-url hcp://services/centers/support?topic=%%s')) or equalsAny(registry_value, 'http://go.microsoft.com/fwlink/events.asp') or equalsAny(registry_value, '(Empty)'))",
+    "expression": "containAny(registry_key, '\\\\Microsoft\\\\Windows NT\\\\CurrentVersion\\\\Event Viewer\\\\MicrosoftRedirectionProgram', '\\\\Microsoft\\\\Windows NT\\\\CurrentVersion\\\\Event Viewer\\\\MicrosoftRedirectionURL') and not ((endsWithAny(process_path, 'C:\\\\WINDOWS\\\\system32\\\\svchost.exe') and endsWithAny(registry_key, '\\\\Microsoft\\\\Windows NT\\\\CurrentVersion\\\\Event Viewer\\\\MicrosoftRedirectionProgram') and equalsAny(registry_value, '%%SystemRoot%%\\\\PCHealth\\\\HelpCtr\\\\Binaries\\\\HelpCtr.exe')) or (endsWithAny(process_path, 'C:\\\\WINDOWS\\\\system32\\\\svchost.exe') and endsWithAny(registry_key, '\\\\Microsoft\\\\Windows NT\\\\CurrentVersion\\\\Event Viewer\\\\MicrosoftRedirectionProgramCommandLineParameters') and equalsAny(registry_value, '-url hcp://services/centers/support\\\\?topic=%%s')) or equalsAny(registry_value, 'http://go.microsoft.com/fwlink/events.asp') or equalsAny(registry_value, '(Empty)'))",
     "keywords": [],
     "keywords_regex": "",
     "conversion": "ok"
@@ -46414,7 +46426,7 @@
     "level": "medium",
     "status": "test",
     "path": "rules/windows/wmi/win_wmi_persistence.yml",
-    "expression": "((equalsAny(event_id, 5861) and containAny(command_line, 'ActiveScriptEventConsumer', 'CommandLineEventConsumer', 'CommandLineTemplate')) or (equalsAny(event_id, 5859))) and not (equalsAny(provider, 'SCM Event Provider') and regexAny(query, '^select .* from MSFT_SCMEventLogEvent$') and equalsAny(user, 'S-1-5-32-544') and equalsAny(possible_cause, 'Permanent'))",
+    "expression": "((equalsAny(event_id, 5861) and containAny(command_line, 'ActiveScriptEventConsumer', 'CommandLineEventConsumer', 'CommandLineTemplate')) or (equalsAny(event_id, 5859))) and not (equalsAny(provider, 'SCM Event Provider') and regexAny(query, '^select \\\\\\\\.* from MSFT_SCMEventLogEvent$') and equalsAny(user, 'S-1-5-32-544') and equalsAny(possible_cause, 'Permanent'))",
     "keywords": [
       "ActiveScriptEventConsumer",
       "CommandLineEventConsumer",

@@ -1,10 +1,10 @@
 {
-  "total_rules": 3806,
+  "total_rules": 3807,
   "by_platform": {
     "windows": 2895,
     "cloud": 263,
     "linux": 249,
-    "web": 145,
+    "web": 146,
     "application": 101,
     "macos": 75,
     "network": 67,
@@ -12,13 +12,13 @@
   },
   "by_ruleset": {
     "core": 3163,
-    "emerging-threats": 474,
+    "emerging-threats": 475,
     "threat-hunting": 141,
     "placeholder": 25,
     "compliance": 3
   },
   "by_level": {
-    "high": 1734,
+    "high": 1735,
     "medium": 1523,
     "low": 343,
     "critical": 177,
@@ -26,13 +26,13 @@
   },
   "by_status": {
     "test": 3341,
-    "experimental": 361,
+    "experimental": 362,
     "stable": 104
   },
   "by_product": {
     "windows": 2895,
     "linux": 249,
-    "unset": 170,
+    "unset": 171,
     "azure": 131,
     "macos": 75,
     "aws": 59,
@@ -63,7 +63,7 @@
     "juniper": 1
   },
   "by_type": {
-    "detection": 3806
+    "detection": 3807
   },
   "top_attack_tactics": {
     "stealth": 1101,
@@ -72,9 +72,9 @@
     "privilege-escalation": 774,
     "defense-impairment": 424,
     "credential-access": 398,
-    "initial-access": 354,
+    "initial-access": 360,
     "command-and-control": 312,
-    "discovery": 266,
+    "discovery": 267,
     "lateral-movement": 171,
     "impact": 168,
     "collection": 126,

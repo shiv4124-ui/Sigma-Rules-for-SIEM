@@ -13657,6 +13657,30 @@
     "upstream_path": "rules/linux/process_creation/proc_creation_lnx_susp_shell_script_exec_from_susp_location.yml"
   },
   {
+    "id": "818f7b24-0fba-4c49-a073-8b755573b9c7",
+    "title": "Suspicious Web Server Child Process - Linux",
+    "platform": "linux",
+    "ruleset": "core",
+    "status": "test",
+    "level": "high",
+    "type": "detection",
+    "product": "linux",
+    "category": "process_creation",
+    "service": "",
+    "tags": [
+      "attack.initial-access",
+      "attack.persistence",
+      "attack.t1190",
+      "attack.t1505.003"
+    ],
+    "author": "Florian Roth (Nextron Systems), Nasreddine Bencherchali (Nextron Systems)",
+    "date": "2021-10-15",
+    "modified": "2026-12-19",
+    "description": "Detects suspicious child processes spawned by web server processes.\nThis may indicate webshell activity or successful remote code execution (RCE) via exploitation of a public-facing application.",
+    "path": "rules/linux/process_creation/proc_creation_lnx_susp_webserver_child_process.yml",
+    "upstream_path": "rules/linux/process_creation/proc_creation_lnx_susp_webserver_child_process.yml"
+  },
+  {
     "id": "42df45e7-e6e9-43b5-8f26-bec5b39cc239",
     "title": "System Information Discovery",
     "platform": "linux",
@@ -13906,28 +13930,6 @@
     "description": "Detects the use of \"vim\" and it's siblings commands to execute a shell or proxy commands.\nSuch behavior may be associated with privilege escalation, unauthorized command execution, or to break out from restricted environments.",
     "path": "rules/linux/process_creation/proc_creation_lnx_vim_shell_execution.yml",
     "upstream_path": "rules/linux/process_creation/proc_creation_lnx_vim_shell_execution.yml"
-  },
-  {
-    "id": "818f7b24-0fba-4c49-a073-8b755573b9c7",
-    "title": "Linux Webshell Indicators",
-    "platform": "linux",
-    "ruleset": "core",
-    "status": "test",
-    "level": "high",
-    "type": "detection",
-    "product": "linux",
-    "category": "process_creation",
-    "service": "",
-    "tags": [
-      "attack.persistence",
-      "attack.t1505.003"
-    ],
-    "author": "Florian Roth (Nextron Systems), Nasreddine Bencherchali (Nextron Systems)",
-    "date": "2021-10-15",
-    "modified": "2026-08-19",
-    "description": "Detects suspicious sub processes of web server processes",
-    "path": "rules/linux/process_creation/proc_creation_lnx_webshell_detection.yml",
-    "upstream_path": "rules/linux/process_creation/proc_creation_lnx_webshell_detection.yml"
   },
   {
     "id": "cf610c15-ed71-46e1-bdf8-2bd1a99de6c4",
@@ -17725,7 +17727,7 @@
   },
   {
     "id": "1da8ce0b-855d-4004-8860-7d64d42063b1",
-    "title": "Apache Segmentation Fault",
+    "title": "Apache Worker Child Segmentation Fault",
     "platform": "web",
     "ruleset": "core",
     "status": "test",
@@ -17735,13 +17737,17 @@
     "category": "",
     "service": "apache",
     "tags": [
+      "attack.initial-access",
       "attack.impact",
-      "attack.t1499.004"
+      "attack.t1190",
+      "attack.t1499.004",
+      "cve.2026-109618",
+      "cve.2026-109619"
     ],
     "author": "Florian Roth (Nextron Systems)",
     "date": "2017-02-28",
-    "modified": "2021-11-27",
-    "description": "Detects a segmentation fault error message caused by a crashing apache worker process",
+    "modified": "2026-12-19",
+    "description": "Detects an Apache worker process crashing with a segmentation fault. While this can\nindicate a legitimate PHP or Apache module crash, it has also been observed as the only\nvisible artifact during exploitation of memory corruption vulnerabilities such as\nCVE-2026-109618/9 (php2shell), where no corresponding PHP error log entry is written.",
     "path": "rules/web/product/web_apache_segfault.yml",
     "upstream_path": "rules/web/product/apache/web_apache_segfault.yml"
   },
@@ -18299,7 +18305,7 @@
     ],
     "author": "Nasreddine Bencherchali (Nextron Systems)",
     "date": "2023-05-15",
-    "modified": "2023-08-23",
+    "modified": "2026-12-18",
     "description": "Detects potential C2 communication related to Devil Bait malware",
     "path": "rules/web/proxy/proxy_malware_devil_bait_c2_communication.yml",
     "upstream_path": "rules-emerging-threats/2021/Malware/Devil-Bait/proxy_malware_devil_bait_c2_communication.yml"
@@ -19109,7 +19115,7 @@
     ],
     "author": "Subhash Popuri (@pbssubhash)",
     "date": "2021-08-25",
-    "modified": "2023-01-02",
+    "modified": "2026-12-18",
     "description": "MODx manager - Local File Inclusion:Directory traversal vulnerability in manager/controllers/default/resource/tvs.php in MODx Revolution 2.0.2-pl, and possibly earlier,\nwhen magic_quotes_gpc is disabled, allows remote attackers to read arbitrary files via a .. (dot dot) in the class_key parameter.",
     "path": "rules/web/webserver/web_cve_2010_5278_exploitation_attempt.yml",
     "upstream_path": "rules-emerging-threats/2010/Exploits/CVE-2010-5278/web_cve_2010_5278_exploitation_attempt.yml"
@@ -19135,7 +19141,7 @@
     ],
     "author": "Nasreddine Bencherchali (Nextron Systems)",
     "date": "2022-07-19",
-    "modified": "2023-01-02",
+    "modified": "2026-12-18",
     "description": "Detects attempts to exploit a Rejetto HTTP File Server (HFS) via CVE-2014-6287",
     "path": "rules/web/webserver/web_cve_2014_6287_hfs_rce.yml",
     "upstream_path": "rules-emerging-threats/2014/Exploits/CVE-2014-6287/web_cve_2014_6287_hfs_rce.yml"
@@ -19209,7 +19215,7 @@
     ],
     "author": "Florian Roth (Nextron Systems)",
     "date": "2019-11-18",
-    "modified": "2023-01-02",
+    "modified": "2026-12-18",
     "description": "Detects CVE-2019-11510 exploitation attempt - URI contains Guacamole",
     "path": "rules/web/webserver/web_cve_2019_11510_pulsesecure_exploit.yml",
     "upstream_path": "rules-emerging-threats/2019/Exploits/CVE-2019-11510/web_cve_2019_11510_pulsesecure_exploit.yml"
@@ -19377,7 +19383,7 @@
     ],
     "author": "Bhabesh Raj",
     "date": "2021-01-25",
-    "modified": "2023-01-02",
+    "modified": "2026-12-18",
     "description": "Detects the exploitation of the TerraMaster TOS vulnerability described in CVE-2020-28188",
     "path": "rules/web/webserver/web_cve_2020_28188_terramaster_rce_exploit.yml",
     "upstream_path": "rules-emerging-threats/2020/Exploits/CVE-2020-28188/web_cve_2020_28188_terramaster_rce_exploit.yml"
@@ -19450,7 +19456,7 @@
     ],
     "author": "Florian Roth (Nextron Systems)",
     "date": "2020-07-10",
-    "modified": "2023-01-02",
+    "modified": "2026-12-18",
     "description": "Detects exploitation attempt against Citrix Netscaler, Application Delivery Controller (ADS) and Citrix Gateway exploiting vulnerabilities reported as CVE-2020-8193 and CVE-2020-8195",
     "path": "rules/web/webserver/web_cve_2020_8193_8195_citrix_exploit.yml",
     "upstream_path": "rules-emerging-threats/2020/Exploits/CVE-2020-8193/web_cve_2020_8193_8195_citrix_exploit.yml"
@@ -19571,7 +19577,7 @@
     ],
     "author": "Sittikorn S",
     "date": "2021-09-24",
-    "modified": "2023-01-02",
+    "modified": "2026-12-18",
     "description": "Detects exploitation attempts using file upload vulnerability CVE-2021-22005 in the VMWare vCenter Server.",
     "path": "rules/web/webserver/web_cve_2021_22005_vmware_file_upload.yml",
     "upstream_path": "rules-emerging-threats/2021/Exploits/CVE-2021-22005/web_cve_2021_22005_vmware_file_upload.yml"
@@ -19619,7 +19625,7 @@
     ],
     "author": "Sittikorn S",
     "date": "2021-06-29",
-    "modified": "2023-01-02",
+    "modified": "2026-12-18",
     "description": "This rule detects exploitation attempts using Pulse Connect Secure(PCS) vulnerability (CVE-2021-22893)",
     "path": "rules/web/webserver/web_cve_2021_22893_pulse_secure_rce_exploit.yml",
     "upstream_path": "rules-emerging-threats/2021/Exploits/CVE-2021-22893/web_cve_2021_22893_pulse_secure_rce_exploit.yml"
@@ -19668,7 +19674,7 @@
     ],
     "author": "Florian Roth (Nextron Systems)",
     "date": "2021-05-22",
-    "modified": "2023-01-02",
+    "modified": "2026-12-18",
     "description": "Detects the exploitation of the Wazuh RCE vulnerability described in CVE-2021-26814",
     "path": "rules/web/webserver/web_cve_2021_26814_wzuh_rce.yml",
     "upstream_path": "rules-emerging-threats/2021/Exploits/CVE-2021-26814/web_cve_2021_26814_wzuh_rce.yml"
@@ -19716,7 +19722,7 @@
     ],
     "author": "@gott_cyber",
     "date": "2022-12-11",
-    "modified": "2023-03-24",
+    "modified": "2026-12-18",
     "description": "Detects exploitation attempt of the CVE-2021-27905 which affects all Apache Solr versions prior to and including 8.8.1.",
     "path": "rules/web/webserver/web_cve_2021_27905_apache_solr_exploit.yml",
     "upstream_path": "rules-emerging-threats/2021/Exploits/CVE-2021-27905/web_cve_2021_27905_apache_solr_exploit.yml"
@@ -19957,7 +19963,7 @@
     ],
     "author": "Isa Almannaei",
     "date": "2023-02-13",
-    "modified": "",
+    "modified": "2026-12-18",
     "description": "Detects potential exploitation attempts of CVE-2022-21587 an arbitrary file upload vulnerability impacting Oracle E-Business Suite (EBS). CVE-2022-21587 can lead to unauthenticated remote code execution.",
     "path": "rules/web/webserver/web_cve_2022_21587_oracle_ebs.yml",
     "upstream_path": "rules-emerging-threats/2022/Exploits/CVE-2022-21587/web_cve_2022_21587_oracle_ebs.yml"
@@ -20053,7 +20059,7 @@
     ],
     "author": "Nasreddine Bencherchali (Nextron Systems)",
     "date": "2022-07-19",
-    "modified": "2023-01-02",
+    "modified": "2026-12-18",
     "description": "Detects attempts to exploit an apache spark server via CVE-2014-6287 from a weblogs perspective",
     "path": "rules/web/webserver/web_cve_2022_33891_spark_shell_command_injection.yml",
     "upstream_path": "rules-emerging-threats/2022/Exploits/CVE-2022-33891/web_cve_2022_33891_spark_shell_command_injection.yml"
@@ -20368,6 +20374,31 @@
     "upstream_path": "rules-emerging-threats/2023/Exploits/CVE-2023-46747/web_cve_2023_46747_f5_remote_code_execution.yml"
   },
   {
+    "id": "b06a77af-8470-40ab-b661-1bab468beadf",
+    "title": "PHP Memory Corruption Log - Potential PHP2Shell Indicators",
+    "platform": "web",
+    "ruleset": "emerging-threats",
+    "status": "experimental",
+    "level": "high",
+    "type": "detection",
+    "product": "",
+    "category": "webserver",
+    "service": "",
+    "tags": [
+      "attack.initial-access",
+      "attack.t1190",
+      "detection.emerging-threats",
+      "cve.2026-109618",
+      "cve.2026-109619"
+    ],
+    "author": "Swachchhanda Shrawan Poudel (Nextron Systems)",
+    "date": "2026-12-19",
+    "modified": "",
+    "description": "Detects PHP error log patterns associated with memory corruption exploitation attempts.\nThese patterns were observed during php2shell (CVE-2026-109618/9) PoC execution but may\nalso appear in other PHP memory corruption or file upload exploitation scenarios.\n\nkeywords_rfc1867_oom - PHP OOM triggered inside the rfc1867.c multipart upload callback.\nSpecific to rfc1867-based exploitation, unlikely in normal application crashes.\n\nkeywords_unknown_line - generic PHP OOM with no source file path (in Unknown on line 0).\nLess specific, can appear in other PHP memory exhaustion exploitation scenarios.\n\nkeywords_crafted_boundary - attacker's multipart boundary leaks into the PHP session path,\nproducing a warning with \"ndary=\" in the open() call.",
+    "path": "rules/web/webserver/web_error_php_exploit_php2shell_indicators.yml",
+    "upstream_path": "rules-emerging-threats/2026/Exploits/php2shell/web_error_php_exploit_php2shell_indicators.yml"
+  },
+  {
     "id": "67bce556-312f-4c81-9162-c3c9ff2599b2",
     "title": "Exchange Exploitation Used by HAFNIUM",
     "platform": "web",
@@ -20409,7 +20440,7 @@
     ],
     "author": "Florian Roth (Nextron Systems), Rich Warren",
     "date": "2021-08-07",
-    "modified": "2023-01-02",
+    "modified": "2026-12-18",
     "description": "Detects URL patterns that could be found in ProxyShell exploitation attempts against Exchange servers (failed and successful)",
     "path": "rules/web/webserver/web_exchange_proxyshell.yml",
     "upstream_path": "rules-emerging-threats/2021/Exploits/ProxyShell-Exploit/web_exchange_proxyshell.yml"
@@ -20677,7 +20708,7 @@
     ],
     "author": "Swachchhanda Shrawan Poudel (Nextron Systems)",
     "date": "2025-05-20",
-    "modified": "",
+    "modified": "2026-12-18",
     "description": "Detects potential exploitation of a chained vulnerability attack targeting Ivanti EPMM 12.5.0.0.\nCVE-2025-4427 allows unauthenticated access to protected API endpoints via an authentication bypass,\nwhich can then be leveraged to trigger CVE-2025-4428 — a remote code execution vulnerability through\ntemplate injection. This sequence enables unauthenticated remote code execution, significantly increasing\nthe impact of exploitation.",
     "path": "rules/web/webserver/web_invanti_epmm_cve_2025_4427_and_cve_2025_4428.yml",
     "upstream_path": "rules-emerging-threats/2025/Exploits/CVE-2025-4427/web_invanti_epmm_cve_2025_4427_and_cve_2025_4428.yml"
@@ -20819,7 +20850,7 @@
     ],
     "author": "Florian Roth (Nextron Systems)",
     "date": "2021-02-22",
-    "modified": "2023-01-02",
+    "modified": "2026-12-18",
     "description": "Detects access to DEWMODE webshell as described in FIREEYE report",
     "path": "rules/web/webserver/web_unc2546_dewmode_php_webshell.yml",
     "upstream_path": "rules-emerging-threats/2021/TA/UNC2546/web_unc2546_dewmode_php_webshell.yml"
@@ -22048,7 +22079,7 @@
     ],
     "author": "Michael Haag, Swachchhanda Shrawan Poudel (Nextron Systems)",
     "date": "2025-11-03",
-    "modified": "2026-12-10",
+    "modified": "2026-12-18",
     "description": "Detects the installation of MSIX/AppX packages with full trust privileges which run with elevated privileges outside normal AppX container restrictions",
     "path": "rules/windows/appxdeployment-server/win_appxdeployment_server_full_trust_package_installation.yml",
     "upstream_path": "rules/windows/builtin/appxdeployment_server/win_appxdeployment_server_full_trust_package_installation.yml"
@@ -43116,7 +43147,7 @@
     ],
     "author": "Samir Bousseaden, Swachchhanda Shrawan Poudel (Nextron Systems)",
     "date": "2026-04-28",
-    "modified": "",
+    "modified": "2026-12-18",
     "description": "Detects potential exploitation of CVE-2026-33829, a vulnerability in the Windows Snipping Tool URI handler (ms-screensketch:).\nAn attacker can abuse the 'filePath' parameter to supply a UNC path or HTTP URL, causing SnippingTool.exe to initiate a connection to a remote resource.\nWhen a UNC path is used (e.g. \\\\attacker.com\\share), this triggers an outbound NTLM authentication attempt, allowing the attacker to capture or relay the victim's Net-NTLMv2 hash.\nHTTP-based paths may result in remote file loading or server-side request forgery (SSRF)-style access.\nThe URI can be delivered via a malicious hyperlink, phishing email, or web page.",
     "path": "rules/windows/process_creation/proc_creation_win_exploit_cve_2026_33829.yml",
     "upstream_path": "rules-emerging-threats/2026/Exploits/CVE-2026-33829/proc_creation_win_exploit_cve_2026_33829.yml"
@@ -46551,7 +46582,7 @@
     ],
     "author": "frack113",
     "date": "2022-07-18",
-    "modified": "2024-04-29",
+    "modified": "2026-12-18",
     "description": "Detect use of icacls to deny access for everyone in Users folder sometimes used to hide malicious files",
     "path": "rules/windows/process_creation/proc_creation_win_icacls_deny.yml",
     "upstream_path": "rules/windows/process_creation/proc_creation_win_icacls_deny.yml"
@@ -56241,7 +56272,7 @@
   },
   {
     "id": "b37998de-a70b-4f33-b219-ec36bf433dc0",
-    "title": "PUA - PingCastle Execution From Potentially Suspicious Parent",
+    "title": "PUA - PingCastle Execution From Suspicious Parent",
     "platform": "windows",
     "ruleset": "core",
     "status": "test",
@@ -56256,8 +56287,8 @@
     ],
     "author": "Nasreddine Bencherchali (Nextron Systems), X__Junior (Nextron Systems)",
     "date": "2024-01-11",
-    "modified": "",
-    "description": "Detects the execution of PingCastle, a tool designed to quickly assess the Active Directory security level via a script located in a potentially suspicious or uncommon location.",
+    "modified": "2026-12-19",
+    "description": "Detects the execution of PingCastle, an Active Directory security assessment tool, spawned\nby a script (e.g. PS1, VBS, BAT) located in a suspicious or uncommon path such as a temp\nfolder or user profile directory. Attackers frequently embed PingCastle invocations in\npost-exploitation scripts to perform AD reconnaissance after gaining initial access.",
     "path": "rules/windows/process_creation/proc_creation_win_pua_pingcastle_script_parent.yml",
     "upstream_path": "rules/windows/process_creation/proc_creation_win_pua_pingcastle_script_parent.yml"
   },
@@ -62476,7 +62507,7 @@
     ],
     "author": "Joseph Kamau",
     "date": "2024-05-27",
-    "modified": "2025-10-07",
+    "modified": "2026-12-18",
     "description": "Detects when a browser process or browser tab is launched from an application that handles document files such as Adobe, Microsoft Office, etc. And connects to a web application over http(s), this could indicate a possible phishing attempt.",
     "path": "rules/windows/process_creation/proc_creation_win_susp_browser_launch_from_document_reader_process.yml",
     "upstream_path": "rules/windows/process_creation/proc_creation_win_susp_browser_launch_from_document_reader_process.yml"
@@ -63790,7 +63821,7 @@
     ],
     "author": "Nasreddine Bencherchali (Nextron Systems), Swachchhanda Shrawan Poudel",
     "date": "2023-11-09",
-    "modified": "",
+    "modified": "2026-12-18",
     "description": "Detects usage of the \"ms-appinstaller\" protocol handler via command line to potentially download arbitrary files via AppInstaller.EXE\nThe downloaded files are temporarily stored in \":\\Users\\%username%\\AppData\\Local\\Packages\\Microsoft.DesktopAppInstaller_8wekyb3d8bbwe\\AC\\INetCache\\<RANDOM-8-CHAR-DIRECTORY>\"",
     "path": "rules/windows/process_creation/proc_creation_win_susp_ms_appinstaller_download.yml",
     "upstream_path": "rules/windows/process_creation/proc_creation_win_susp_ms_appinstaller_download.yml"
@@ -64928,6 +64959,112 @@
     "description": "Detects the use of various web request commands with commandline tools and Windows PowerShell cmdlets (including aliases) via CommandLine",
     "path": "rules/windows/process_creation/proc_creation_win_susp_web_request_cmd_and_cmdlets.yml",
     "upstream_path": "rules/windows/process_creation/proc_creation_win_susp_web_request_cmd_and_cmdlets.yml"
+  },
+  {
+    "id": "8202070f-edeb-4d31-a010-a26c72ac5600",
+    "title": "Suspicious Process By Web Server Process",
+    "platform": "windows",
+    "ruleset": "core",
+    "status": "test",
+    "level": "high",
+    "type": "detection",
+    "product": "windows",
+    "category": "process_creation",
+    "service": "",
+    "tags": [
+      "attack.persistence",
+      "attack.initial-access",
+      "attack.t1505.003",
+      "attack.t1190"
+    ],
+    "author": "Thomas Patzke, Florian Roth (Nextron Systems), Zach Stanford @svch0st, Tim Shelton, Nasreddine Bencherchali (Nextron Systems)",
+    "date": "2019-01-16",
+    "modified": "2026-12-19",
+    "description": "Detects potentially suspicious processes being spawned by a web server process which could be the result of a successfully placed web shell or exploitation",
+    "path": "rules/windows/process_creation/proc_creation_win_susp_webserver_child_process.yml",
+    "upstream_path": "rules/windows/process_creation/proc_creation_win_susp_webserver_child_process.yml"
+  },
+  {
+    "id": "4ebc877f-4612-45cb-b3a5-8e3834db36c9",
+    "title": "Suspicious Web Server Child Process Hacking Activity",
+    "platform": "windows",
+    "ruleset": "core",
+    "status": "test",
+    "level": "high",
+    "type": "detection",
+    "product": "windows",
+    "category": "process_creation",
+    "service": "",
+    "tags": [
+      "attack.initial-access",
+      "attack.persistence",
+      "attack.discovery",
+      "attack.t1190",
+      "attack.t1505.003",
+      "attack.t1018",
+      "attack.t1033",
+      "attack.t1087"
+    ],
+    "author": "Florian Roth (Nextron Systems)",
+    "date": "2022-03-17",
+    "modified": "2026-12-19",
+    "description": "Detects certain parent child patterns associated with credential dumping or exfiltration activities spawned from web server processes.\nThis may indicate post-exploitation activity following a successfully deployed web shell or remote code execution (RCE) on a public-facing application.",
+    "path": "rules/windows/process_creation/proc_creation_win_susp_webserver_child_process_hacking.yml",
+    "upstream_path": "rules/windows/process_creation/proc_creation_win_susp_webserver_child_process_hacking.yml"
+  },
+  {
+    "id": "bed2a484-9348-4143-8a8a-b801c979301c",
+    "title": "Suspicious Web Server Child Process Reconnaissance Activity",
+    "platform": "windows",
+    "ruleset": "core",
+    "status": "test",
+    "level": "high",
+    "type": "detection",
+    "product": "windows",
+    "category": "process_creation",
+    "service": "",
+    "tags": [
+      "attack.initial-access",
+      "attack.persistence",
+      "attack.discovery",
+      "attack.t1190",
+      "attack.t1505.003",
+      "attack.t1018",
+      "attack.t1033",
+      "attack.t1087"
+    ],
+    "author": "Florian Roth (Nextron Systems), Jonhnathan Ribeiro, Anton Kutepov, oscd.community, Chad Hudson, Matt Anderson",
+    "date": "2017-01-01",
+    "modified": "2026-12-19",
+    "description": "Detects certain command line parameters often used during reconnaissance activity via web shells\nor following successful remote code execution (RCE) on a web server process.",
+    "path": "rules/windows/process_creation/proc_creation_win_susp_webserver_child_process_recon.yml",
+    "upstream_path": "rules/windows/process_creation/proc_creation_win_susp_webserver_child_process_recon.yml"
+  },
+  {
+    "id": "f64e5c19-879c-4bae-b471-6d84c8339677",
+    "title": "Suspicious Web Server Child Process Scripting Utility Enumeration",
+    "platform": "windows",
+    "ruleset": "core",
+    "status": "test",
+    "level": "high",
+    "type": "detection",
+    "product": "windows",
+    "category": "process_creation",
+    "service": "",
+    "tags": [
+      "attack.initial-access",
+      "attack.persistence",
+      "attack.discovery",
+      "attack.t1190",
+      "attack.t1505.003",
+      "attack.t1518"
+    ],
+    "author": "Cian Heasley, Florian Roth (Nextron Systems)",
+    "date": "2020-07-22",
+    "modified": "2026-12-19",
+    "description": "Detects processes spawned from web servers (PHP, Tomcat, IIS, etc.) that perform reconnaissance looking for the existence of popular scripting tools (perl, python, wget) on the system via the help commands",
+    "path": "rules/windows/process_creation/proc_creation_win_susp_webserver_child_process_scripting_enum.yml",
+    "upstream_path": "rules/windows/process_creation/proc_creation_win_susp_webserver_child_process_scripting_enum.yml"
   },
   {
     "id": "e9142d84-fbe0-401d-ac50-3e519fb00c89",
@@ -67302,104 +67439,6 @@
     "description": "Detects patterns found in process executions cause by China Chopper like tiny (ASPX) webshells",
     "path": "rules/windows/process_creation/proc_creation_win_webshell_chopper.yml",
     "upstream_path": "rules/windows/process_creation/proc_creation_win_webshell_chopper.yml"
-  },
-  {
-    "id": "4ebc877f-4612-45cb-b3a5-8e3834db36c9",
-    "title": "Webshell Hacking Activity Patterns",
-    "platform": "windows",
-    "ruleset": "core",
-    "status": "test",
-    "level": "high",
-    "type": "detection",
-    "product": "windows",
-    "category": "process_creation",
-    "service": "",
-    "tags": [
-      "attack.persistence",
-      "attack.discovery",
-      "attack.t1505.003",
-      "attack.t1018",
-      "attack.t1033",
-      "attack.t1087"
-    ],
-    "author": "Florian Roth (Nextron Systems)",
-    "date": "2022-03-17",
-    "modified": "2023-11-09",
-    "description": "Detects certain parent child patterns found in cases in which a web shell is used to perform certain credential dumping or exfiltration activities on a compromised system",
-    "path": "rules/windows/process_creation/proc_creation_win_webshell_hacking.yml",
-    "upstream_path": "rules/windows/process_creation/proc_creation_win_webshell_hacking.yml"
-  },
-  {
-    "id": "bed2a484-9348-4143-8a8a-b801c979301c",
-    "title": "Webshell Detection With Command Line Keywords",
-    "platform": "windows",
-    "ruleset": "core",
-    "status": "test",
-    "level": "high",
-    "type": "detection",
-    "product": "windows",
-    "category": "process_creation",
-    "service": "",
-    "tags": [
-      "attack.persistence",
-      "attack.discovery",
-      "attack.t1505.003",
-      "attack.t1018",
-      "attack.t1033",
-      "attack.t1087"
-    ],
-    "author": "Florian Roth (Nextron Systems), Jonhnathan Ribeiro, Anton Kutepov, oscd.community, Chad Hudson, Matt Anderson",
-    "date": "2017-01-01",
-    "modified": "2026-07-14",
-    "description": "Detects certain command line parameters often used during reconnaissance activity via web shells",
-    "path": "rules/windows/process_creation/proc_creation_win_webshell_recon_commands_and_processes.yml",
-    "upstream_path": "rules/windows/process_creation/proc_creation_win_webshell_recon_commands_and_processes.yml"
-  },
-  {
-    "id": "8202070f-edeb-4d31-a010-a26c72ac5600",
-    "title": "Suspicious Process By Web Server Process",
-    "platform": "windows",
-    "ruleset": "core",
-    "status": "test",
-    "level": "high",
-    "type": "detection",
-    "product": "windows",
-    "category": "process_creation",
-    "service": "",
-    "tags": [
-      "attack.persistence",
-      "attack.initial-access",
-      "attack.t1505.003",
-      "attack.t1190"
-    ],
-    "author": "Thomas Patzke, Florian Roth (Nextron Systems), Zach Stanford @svch0st, Tim Shelton, Nasreddine Bencherchali (Nextron Systems)",
-    "date": "2019-01-16",
-    "modified": "2024-11-26",
-    "description": "Detects potentially suspicious processes being spawned by a web server process which could be the result of a successfully placed web shell or exploitation",
-    "path": "rules/windows/process_creation/proc_creation_win_webshell_susp_process_spawned_from_webserver.yml",
-    "upstream_path": "rules/windows/process_creation/proc_creation_win_webshell_susp_process_spawned_from_webserver.yml"
-  },
-  {
-    "id": "f64e5c19-879c-4bae-b471-6d84c8339677",
-    "title": "Webshell Tool Reconnaissance Activity",
-    "platform": "windows",
-    "ruleset": "core",
-    "status": "test",
-    "level": "high",
-    "type": "detection",
-    "product": "windows",
-    "category": "process_creation",
-    "service": "",
-    "tags": [
-      "attack.persistence",
-      "attack.t1505.003"
-    ],
-    "author": "Cian Heasley, Florian Roth (Nextron Systems)",
-    "date": "2020-07-22",
-    "modified": "2023-11-09",
-    "description": "Detects processes spawned from web servers (PHP, Tomcat, IIS, etc.) that perform reconnaissance looking for the existence of popular scripting tools (perl, python, wget) on the system via the help commands",
-    "path": "rules/windows/process_creation/proc_creation_win_webshell_tool_recon.yml",
-    "upstream_path": "rules/windows/process_creation/proc_creation_win_webshell_tool_recon.yml"
   },
   {
     "id": "9a4ccd1a-3526-4d99-b980-9f9c5d3a6ff3",
@@ -69876,7 +69915,7 @@
     ],
     "author": "Nasreddine Bencherchali (Nextron Systems)",
     "date": "2024-02-25",
-    "modified": "",
+    "modified": "2026-12-18",
     "description": "Detects the execution of Evil-WinRM via PowerShell Module logs by leveraging the hardcoded strings inside the utility.",
     "path": "rules/windows/ps_module/posh_pm_hktl_evil_winrm_execution.yml",
     "upstream_path": "rules/windows/powershell/powershell_module/posh_pm_hktl_evil_winrm_execution.yml"
@@ -79092,7 +79131,7 @@
     ],
     "author": "Nasreddine Bencherchali (Nextron Systems)",
     "date": "2023-02-17",
-    "modified": "2023-03-05",
+    "modified": "2026-12-18",
     "description": "Detects potential registry persistence technique using the Event Viewer \"Events.asp\" technique",
     "path": "rules/windows/registry_set/registry_set_persistence_event_viewer_events_asp.yml",
     "upstream_path": "rules/windows/registry/registry_set/registry_set_persistence_event_viewer_events_asp.yml"
@@ -87828,7 +87867,7 @@
     ],
     "author": "Florian Roth (Nextron Systems), Gleb Sukhodolskiy, Timur Zinniatullin oscd.community",
     "date": "2017-08-22",
-    "modified": "2022-02-10",
+    "modified": "2026-12-18",
     "description": "Detects suspicious WMI event filter and command line event consumer based on WMI and Security Logs.",
     "path": "rules/windows/wmi/win_wmi_persistence.yml",
     "upstream_path": "rules/windows/builtin/wmi/win_wmi_persistence.yml"
