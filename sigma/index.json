@@ -13357,7 +13357,7 @@
     ],
     "author": "Nasreddine Bencherchali (Nextron Systems), Georg Lauenstein (sure[secure])",
     "date": "2023-01-03",
-    "modified": "2024-09-19",
+    "modified": "2026-12-18",
     "description": "Detects known hacktool execution based on image name.",
     "path": "rules/linux/process_creation/proc_creation_lnx_susp_hktl_execution.yml",
     "upstream_path": "rules/linux/process_creation/proc_creation_lnx_susp_hktl_execution.yml"
